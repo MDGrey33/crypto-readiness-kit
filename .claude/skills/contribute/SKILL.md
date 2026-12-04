@@ -10,7 +10,8 @@ something another team can use, while helping them keep their own systems' detai
 
 ## 1. Find what is worth sharing
 
-Ask what they want to add, or offer it after an advisory response or a migration:
+Ask what they want to add, or offer it once an advisory response or a migration is closed and the affected systems
+are fixed:
 
 - **a playbook** for a specific product or kind of advisory (`playbooks/`);
 - **a provider's advisory page or security-contact setting** (`reference/provider-notification-settings.md`,
@@ -32,6 +33,8 @@ Their notes are about their systems; the contribution must be about the product 
 - Keep what others need: product names and versions, the exact settings, commands and the order of steps, what went
   wrong and how they noticed.
 - No scripts. If they wrote one, describe what it does as steps; others build their own from the instructions.
+- Leave out versions they still run, counts and dates of their own changes, and anything that shows what isn't fixed
+  yet. Ask them to check their organisation's open-source contribution policy before publishing.
 
 ## 3. Put it in the kit's form
 
@@ -55,11 +58,12 @@ Their notes are about their systems; the contribution must be about the product 
 Draft for them:
 
 - a title saying what the change adds or fixes;
-- a description: what changed, why, the sources with their dates, and how they tested it (for example "followed on
-  our two gateways, 9.1 to 9.3");
+- a description: what changed, why, the sources with their dates, and how they tested it (for example "upgraded
+  from 9.1 to 9.3 in a test environment, then in production");
 - which files changed.
 
-They fork the repository, put the change on a branch and open the pull request, or ask you to do it if they have
-GitHub access set up. Questions that aren't a change yet go to the repository's Discussions. Pull requests from
+They fork the repository, put the change on a branch and open the pull request, or ask you to open it, which is
+their go-ahead. Give them the final diff and the link when you do, so they see exactly what went public: publishing
+can't be undone. Questions that aren't a change yet go to the repository's Discussions. Pull requests from
 contributors: the repository owner is asked to review each one; the branch rule requires a code owner's approval
 before merging, but the owner, as administrator, can merge without one. Contributions are under the MIT licence.

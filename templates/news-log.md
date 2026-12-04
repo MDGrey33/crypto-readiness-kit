@@ -24,5 +24,6 @@ Only items that bear on cryptography. One line each, so the next check can compa
 
 - **Needs action:** <item → inventory entries touched → what to do, by when → playbook>, or "nothing".
 - **Told the user:** <what, when>, or "nothing to tell".
-- **Proposed updates:** <playbook or `reference/current-facts.md` change, with source and date>, or "none".
+- **Playbook updates:** <playbook, what changed, source and date, previous text>, or "none".
+- **Facts to update:** <`reference/current-facts.md` change, with source and date>, or "none".
 - **Could not check:** <sources not read and searched for instead, or not at all>.

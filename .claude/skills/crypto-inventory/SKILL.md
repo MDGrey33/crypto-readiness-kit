@@ -15,8 +15,10 @@ For each system in scope, find what depends on cryptography and fill a row per i
   running it. Prefer existing scanners (`testssl.sh`, `ssh-audit`, `nmap ssl-enum-ciphers`, a CBOM generator such as
   `cdxgen`, cloud CLIs) over guesswork.
 - **Never copy a secret's value.** Record its location, type, algorithm and size, fingerprint (where it is a public
-  key or certificate), owner, and how it is rotated. A secret found in plain view (a repository, a world-readable file,
-  a log) is itself a finding: record where, not what.
+  key or certificate), owner, and how it is rotated. Don't open files that hold secret values; find them with
+  `gitleaks --redact` or by name. A secret found in plain view (a repository, a world-readable file, a log) is a
+  finding and an incident: tell the user at once, suggest their incident process (rotation is playbook 07), record
+  where, not what, and the ticket reference.
 - **Ask when you can't see.** Many items live with a provider or in someone's head (who has the HSM PIN, which vendor
   holds the signing key). Ask, and mark the row "told by <person>" rather than "found".
 
@@ -59,7 +61,7 @@ the provider to contact; notes.
 13. **Key management**: KMS, HSM, Vault or other secrets stores, key hierarchies (which key wraps which), rotation
     schedules, backup of keys.
 14. **Secrets** in code and configuration: environment files, CI variables, config repositories, container images.
-    Location and kind only.
+    Location and kind only: find them with `gitleaks --redact` or by listing variable names; don't open the files.
 15. **Backups** and archives: what is encrypted with what, how long it is kept, where copies go. Long-lived encrypted
     data protected by RSA/ECC key exchange or key wrapping is exposed to "harvest now, decrypt later".
 16. **Email**: TLS between mail servers, DKIM keys (RSA size), S/MIME or PGP, signed mail from your systems.

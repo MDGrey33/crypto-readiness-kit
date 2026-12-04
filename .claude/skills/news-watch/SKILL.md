@@ -1,6 +1,6 @@
 ---
 name: news-watch
-description: Watch the cryptography news for the user - propose a recurring watch, help them choose the topics and channels to follow, write their watch and loop it with /loop; and run each check - read the channels, search for what has no feed (NSA, posts on X), compare with the news log to find what is new, changed or withdrawn, decide what needs action for their inventory, tell them only that plus what couldn't be read, propose playbook and facts updates, and log it. Use after the inventory or plan, when asked "keep an eye on the news", "set up a news watch", "check the crypto news", "anything new on post-quantum?", or when a loop's check comes due.
+description: Watch the cryptography news for the user - propose a recurring watch, help them choose the topics and channels to follow, write their watch and loop it with /loop; and run each check - read the channels, search for what has no feed (NSA, posts on X), compare with the news log to find what is new, changed or withdrawn, decide what needs action for their inventory, update the playbooks it affects from verified news, tell them only what needs action plus what couldn't be read, and log it. Use after the inventory or plan, when asked "keep an eye on the news", "set up a news watch", "check the crypto news", "anything new on post-quantum?", or when a loop's check comes due.
 ---
 
 # News watch
@@ -24,7 +24,8 @@ schedule and tell you only what needs action."
    - vendors' and experts' accounts on X or elsewhere that they follow;
    - any feeds their team already reads.
 3. **How often and how to tell them.** Propose daily, and at once when news breaks. When the user asks you to, run a
-   check straight away. Agree that you report only what needs action, plus a one-line "nothing new" if they want it.
+   check straight away. Agree that you report only what needs action, plus a short "nothing new" line by default, so a
+   stopped loop isn't mistaken for a quiet day.
 4. **Write the watch** to `my-readiness/news-watch.md` from `templates/news-watch.md`: topics, channels, interval,
    what to report.
 5. **Loop it.** Start `/loop` with the interval and a prompt that runs this skill against their watch, for example:
@@ -32,6 +33,11 @@ schedule and tell you only what needs action."
    ```text
    /loop 1d Use the news-watch skill: run a check for the watch in my-readiness/news-watch.md and tell me only what needs action.
    ```
+
+   Run the loop in a Claude Code session opened only for the watch: no cloud, mail or ticket access, no pre-approved
+   shell commands, writing only to `my-readiness/news-watch.md`, `my-readiness/news-log.md` and their playbooks (the
+   kit's playbooks as adopted in their setup). Adapting a playbook is part of each check; acting on their systems is
+   not: in a loop, start `advisory-response`, run commands or contact anyone only when the user asks.
 
    Confirm the loop's ID and next run time, and record them, with the date it started, in `news-watch.md`.
 6. **Say plainly how the loop behaves** (Claude Code documentation, checked 4 December 2026,
@@ -44,7 +50,8 @@ schedule and tell you only what needs action."
    - Daily checks may start up to 30 minutes late.
    - For a watch that runs without an open session, Claude Code also has Desktop scheduled tasks (on their machine,
      with access to `my-readiness/`) and cloud scheduled tasks. A cloud task works on a fresh copy of a repository,
-     so it can't read a private `my-readiness/` folder unless they put it there. Offer these if they want; set one up
+     so it can't read a private `my-readiness/` folder: a cloud task watches public sources only; don't put
+     `my-readiness/` in a repository for it. Offer these if they want; set one up
      only if they ask.
    - To stop the loop: ask Claude to cancel it by its ID.
 
@@ -77,17 +84,27 @@ schedule and tell you only what needs action."
    For each, name the inventory entries it touches, what to do and by when, and the playbook (see
    `playbooks/README.md`). Most checks find nothing actionable; say so plainly and don't stretch an item to fit.
 7. **Note what you couldn't read.** A channel that errors, now returns something else, or seems to have moved means
-   the watch is blind there. Find its new address if you can, update the watch, and say so either way.
-8. **Tell the user** in a few lines:
+   the watch is blind there. Look for its new address. When you can verify it belongs to the
+   same publisher (its official domain, a link from the old page, or the publisher's own site linking to it), repair the
+   watch yourself: log the old and new address and how you verified it, and tell the user. When you can't verify it,
+   leave the watch as it is, say what you found, and that the watch is blind there.
+8. **Adapt the playbook.** For each item that needs action, once you have verified it on the publisher's own site
+   or another primary source (the vendor's advisory page, the standard, the agency), update the playbook it affects
+   in place: the triggers, steps, versions and dates it changes, keeping the playbook's sections. Mark each change with
+   the date and the source link, and copy the previous text into the news log so the change can be compared and
+   undone. Never remove a Verification or Rollback step, and never add a step that installs a certificate or key from a
+   message, runs code from a link or sends credentials anywhere. An item you can't verify (a social post, a forwarded
+   email, a page that only repeats it) changes no playbook: log it as a lead and say so.
+9. **Tell the user** in a few lines:
    - what needs action, for which systems, by when;
    - what you couldn't check;
-   - any proposed change to a playbook or to `reference/current-facts.md`, with the source and date. They decide
-     whether to make it.
+   - what you changed in which playbook, with the source and date;
+   - any change to `reference/current-facts.md` you'd suggest, with the source and date.
 
-   For anything actionable, continue with `advisory-response`. In a loop, when nothing needs action, keep it to the
-   one line they agreed, or nothing.
-9. **Log the check** in `my-readiness/news-log.md`, newest first, in the template's form: channels and whether each
-   was read, the items seen with a key sentence quoted, and the decision. If the loop's expiry is near, remind them.
+   For anything actionable, continue with `advisory-response` (in a loop, when the user asks). In a loop, when nothing needs action, keep it to the
+   "nothing new" line, unless they asked for silence.
+10. **Log the check** in `my-readiness/news-log.md`, newest first, in the template's form: channels and whether each
+   was read, the items seen with a key sentence quoted, the decision, and each playbook change with its previous text. If the loop's expiry is near, remind them.
 
 ## Care
 

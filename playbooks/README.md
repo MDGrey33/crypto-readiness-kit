@@ -2,8 +2,8 @@
 
 One file per kind of advisory. Each has **Triggers** (when it applies), **Before you start**, **Steps** (in order),
 **Verification** and **Rollback**. They are generic: the `advisory-response` skill adapts one to the user's inventory
-and the advisory's own instructions. Where an advisory and a playbook disagree, the advisory wins; note it and update
-the playbook.
+and the advisory's own instructions. Where a verified advisory and a playbook disagree, follow the advisory: the
+deviation goes through your change process like any change. Log why and update the playbook.
 
 | Playbook | Typical advisory |
 |---|---|
@@ -22,6 +22,10 @@ the playbook.
 ## Rules for every playbook
 
 - **Verify the advisory first** (`advisory-response` step 1). Attackers imitate exactly these messages.
+- **Changes go through your change process**: a change record, the approver named in your plan, a window and a tested
+  rollback; in an emergency, your emergency change procedure. With Claude, your request to make the change, within what
+  that process approved, is the go-ahead; on production it says what each command does as it runs it, and stops if
+  the system doesn't respond as the plan expects.
 - **Change one thing at a time where you can, and keep the old path until the new one is verified.** Most rollbacks
   depend on that.
 - **Tell people before you break their sessions**: users, customers, partner integrations. Keep message drafts in your

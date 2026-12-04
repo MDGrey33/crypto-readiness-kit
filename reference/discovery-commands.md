@@ -1,7 +1,14 @@
 # Discovery commands (read-only)
 
-Run only on systems the user allowed, and say what you will run first. None of these change anything. Several need
-tools the user may not have installed; say so rather than guessing their output.
+Run only on systems the user allowed, and say what you will run first, and note each run in the inventory's discovery
+log. None of these change anything, but they run as whoever is logged in: use a read-only identity (AWS
+`SecurityAudit` or `ViewOnlyAccess`, Google Cloud Viewer, Azure Reader, a database role with `pg_monitor`), not an
+administrator.
+
+Active scans (`testssl.sh`, `nmap`, `ssh-audit`) send many connections and can trip intrusion alerts: scan only hosts
+your organisation owns, under your scanning policy, and tell your security operations team first; scan
+provider-run endpoints only where the provider's terms allow it. Install tools from your approved package source at a
+pinned version. Several need tools the user may not have installed; say so rather than guessing their output.
 
 ## TLS endpoints
 
@@ -16,7 +23,8 @@ openssl s_client -connect HOST:443 -servername HOST -groups X25519MLKEM768 </dev
 testssl.sh --protocols --server-defaults --fs HOST:443     # https://testssl.sh ; --fs reports key exchange groups (older versions may not know post-quantum ones; the openssl line above checks those)
 nmap --script ssl-enum-ciphers -p 443 HOST
 
-# Certificates issued for your domains, including ones you did not know about (Certificate Transparency)
+# Certificates issued for your domains, including ones you did not know about (Certificate Transparency);
+# this sends your domain name to crt.sh, a third party (the certificates themselves are public)
 curl -s "https://crt.sh/?q=%25.example.org&output=json" | python3 -m json.tool | grep -E '"common_name"|"not_after"|"issuer_name"' | head -50
 ```
 
@@ -24,7 +32,7 @@ curl -s "https://crt.sh/?q=%25.example.org&output=json" | python3 -m json.tool |
 
 ```sh
 ssh -Q kex                                  # key exchange algorithms your client supports
-ssh -vv HOST exit 2>&1 | grep -E "kex: algorithm|host key algorithm"   # what was negotiated
+ssh -vv HOST exit 2>&1 | grep -E "kex: algorithm|host key algorithm"   # what was negotiated; this logs in, so only where a login is agreed
 ssh-keyscan -t rsa,ecdsa,ed25519 HOST       # a server's host key types
 ssh-audit HOST                              # https://github.com/jtesta/ssh-audit
 for f in ~/.ssh/*.pub; do ssh-keygen -lf "$f"; done                    # your own key types and sizes
@@ -34,10 +42,12 @@ for f in ~/.ssh/*.pub; do ssh-keygen -lf "$f"; done                    # your ow
 
 ```sh
 # Crypto libraries and versions in a project (CycloneDX CBOM with cdxgen, https://github.com/CycloneDX/cdxgen)
+# cdxgen may run the project's build tool (and so its code): run it in CI or a container
 cdxgen -t <language> --include-crypto -o cbom.json .
 
-# Hard-coded algorithm names (review hits by reading them, a match isn't a finding by itself)
-grep -rInE "RSA|ECDSA|secp256|P-256|prime256v1|Ed25519|X25519|RS256|ES256|PKCS1|ECDH" --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=vendor .
+# Hard-coded algorithm names (review hits by reading them, a match isn't a finding by itself);
+# -o prints only the matched name, not the whole line, so a secret on the same line stays out of the output
+grep -rIonE "RSA|ECDSA|secp256|P-256|prime256v1|Ed25519|X25519|RS256|ES256|PKCS1|ECDH" --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=vendor .
 
 openssl version -a                         # OpenSSL on a host
 ```
@@ -57,7 +67,7 @@ az keyvault certificate list --vault-name <vault>
 # nginx: protocols, key exchange groups and certificates it is configured with
 nginx -T 2>/dev/null | grep -E "ssl_protocols|ssl_ecdh_curve|ssl_conf_command|ssl_certificate |listen .*ssl"
 
-# PostgreSQL: TLS and password storage (psql as an admin)
+# PostgreSQL: TLS and password storage (psql as a role with pg_monitor)
 psql -c "SHOW ssl;" -c "SHOW ssl_min_protocol_version;" -c "SHOW password_encryption;"
 psql -c "SELECT ssl, version, cipher, count(*) FROM pg_stat_ssl GROUP BY 1,2,3;"   # what connected clients use
 grep -vE "^\s*(#|$)" "$(psql -Atc 'SHOW hba_file;')"                               # hostssl vs host, scram-sha-256 vs md5

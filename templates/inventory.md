@@ -38,3 +38,9 @@ Tick when the area has been looked at for each system, so a missing area is visi
 ## Could not see (and who could tell us)
 
 - <item>: <person or provider>
+
+## Discovery log
+
+| Date | Host or account | Command or tool | Identity used | Run by |
+|---|---|---|---|---|
+| | | | | |

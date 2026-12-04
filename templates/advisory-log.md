@@ -15,4 +15,5 @@ Save as `my-readiness/advisory-log.md`. Newest first.
 - Verification: <...>
 - Users or customers told (when, how): <...>
 - Open items: <...>
-- Playbook or facts updates proposed: <...>
+- Playbook updates made: <...>
+- Facts updates proposed: <...>

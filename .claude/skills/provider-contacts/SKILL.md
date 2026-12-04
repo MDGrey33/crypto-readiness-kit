@@ -30,7 +30,8 @@ software they ship (libraries, SDKs) and their security mailing lists.
 ## 3. For each provider, set or send
 
 1. **If the account has a security or technical contact setting**, walk the user through setting it to the agreed
-   address, or set it yourself if they ask you to and you have the access. Steps for common providers, with links and the date they were checked, are in
+   address, or set it yourself if they ask you to and you have the access. Record the field's previous value before
+   changing it, so the change can be undone, and read it back after. Steps for common providers, with links and the date they were checked, are in
    `reference/provider-notification-settings.md`. Check the provider's own documentation if the page has changed.
 2. **If it doesn't**, or if the provider is a vendor without an account console, draft the message from
    `templates/provider-contact-message.md`. It gives them the address to notify for security and action-needed
@@ -40,7 +41,7 @@ software they ship (libraries, SDKs) and their security mailing lists.
 3. **Subscribe** the agreed address to the provider's security advisories (mailing list, RSS, status page) where they
    offer it, and add its advisory page to the channels in `my-readiness/news-watch.md`.
 4. **Record** in `providers.md`: provider, what they provide, account or contract id (no secrets), contact field
-   set (yes/no, where), message sent (date, channel), confirmation received (date), advisory feed subscribed, their
+   set (yes/no, where, its previous value, who asked, the change reference where they use one), message sent (date, channel), confirmation received (date), advisory feed subscribed, their
    post-quantum plan and date, next review date.
 
 ## 4. Check it works

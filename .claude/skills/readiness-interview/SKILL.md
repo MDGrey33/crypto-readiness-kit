@@ -46,6 +46,8 @@ customer web shop, the office VPN, the backup server").
 
 Agree explicitly, and note it at the top of their inventory:
 
+- First, say plainly: everything you read and write here goes to the AI model provider under their organisation's
+  terms for this tool. Ask them to check their organisation allows that for confidential security data.
 - Which repositories, folders, servers or accounts you may read, and with which commands or CLIs.
 - Anything that is off-limits.
 - Confirm the rule: **discovery is read-only**, and **secret values are never copied**, only where they are and what
@@ -59,9 +61,11 @@ Agree explicitly, and note it at the top of their inventory:
 
 ## 5. Set up their folder
 
-Create a private folder (default `my-readiness/`, outside the kit if they intend to share the kit) and copy the
-templates: `inventory.md`, `plan.md`, `providers.md`, `advisory-log.md`. On a shared machine, make it readable only by
-them (`chmod 700`). Record the date, the scope from step 1 and the permissions from step 3.
+Create the folder (default `my-readiness/`) where their organisation keeps restricted security documents (encrypted,
+access-controlled, backed up), not in personal cloud storage, and copy the templates: `inventory.md`, `plan.md`,
+`providers.md`, `advisory-log.md`. If it sits inside any git repository, add it to that repository's `.gitignore`. On a
+shared machine, make it readable only by them (`chmod 700`). Record the date, the scope from step 1, the permissions
+from step 3 and the approvers from step 4.
 
 ## Then
 

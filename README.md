@@ -29,6 +29,11 @@ Leave out anything that can't be brought in safely, and say why. Ask me only for
 need: a decision only I can make, or access or information you don't have.
 ```
 
+What your assistant reads (your configuration, and later your inventory) goes to its AI model provider: use an
+assistant your organisation has approved for confidential security data. Run it in a workspace under version control,
+so you can review and undo what it adopts. To read exactly what you reviewed, replace
+the address with a link to the commit you reviewed.
+
 ## Why now (4 December 2026)
 
 - **30 Nov 2026:** Anthropic published a theoretical quantum attack on the structured lattices behind the new
@@ -68,7 +73,7 @@ provider asks you to act. Sources and more: [reference/current-facts.md](referen
    of what was set where. Claude drafts the messages; you send them, or ask Claude to when it has the access.
 6. **Checks the news when you ask:** Claude reads government, standards, research and vendor sources and searches
    for what has no feed (NSA, posts on X), compares with what it saw last time, tells you only what needs action for
-   your inventory, and proposes playbook updates. It keeps a news log in your folder so the next check knows what
+   your inventory, and updates the playbooks it affects from verified news. It keeps a news log in your folder so the next check knows what
    is new.
 
 ## How to use it
@@ -76,7 +81,10 @@ provider asks you to act. Sources and more: [reference/current-facts.md](referen
 Once your setup has brought in what fits, say what you want, for example "help me get ready for the post-quantum
 advisories" or "an email from our CA says our certificates will be revoked in 5 days". The kit's way of working is
 in `CLAUDE.md`: ask what you want to safeguard, then work through the skills in `.claude/skills/`. Your inventory and
-plan go into a folder you choose (`my-readiness/` by default). Keep that folder private: it maps your weak points.
+plan go into a folder you choose (`my-readiness/` by default). Keep that folder where your organisation keeps
+restricted security documents: it maps your weak points. Claude Code also keeps session transcripts on your machine
+(`~/.claude/projects/`) with everything it read: protect them like the folder (full-disk encryption, and a short
+`cleanupPeriodDays` in its settings).
 
 Without Claude Code: start from `templates/inventory.md`, `reference/where-crypto-hides.md` and the `playbooks/`.
 
@@ -104,7 +112,8 @@ search provider (products and versions, not your host names).
 | `playbooks/` | One file per kind of advisory, each with triggers, steps, verification and rollback |
 | `templates/` | Inventory, plan, provider register, provider message, advisory log, news log |
 | `reference/` | Current facts (dated), news sources, where cryptography hides, discovery commands, provider notification settings |
-| `docs/` | Threat model and design decisions |
+| `docs/` | Threat model, enterprise security review and design decisions |
+| `SECURITY.md` | How to report a security problem in the kit |
 | `CONTRIBUTING.md` | What contributions help most and how to open a pull request |
 | `LICENSE` | MIT |
 

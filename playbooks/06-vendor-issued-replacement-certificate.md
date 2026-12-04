@@ -21,7 +21,8 @@ issues client certificates. This is also a common phishing script.
 1. Download the replacement from the vendor's authenticated console or API (not from the email).
 2. Compare its fingerprint with the one the vendor published or read to you (`openssl x509 -noout -fingerprint -sha256 -in cert.pem`).
 3. Check it: subject and names, issuer, validity dates, key algorithm and size, intended usage.
-4. If it includes a private key, import it straight into the secrets store or HSM, delete transient copies, and
+4. If it includes a private key, import it yourself, not through Claude, so the key never enters the session: straight
+   into the secrets store or HSM; delete transient copies, and
    plan to replace it with a key you generate.
 5. Install alongside the old one where the software allows both; switch over; then remove the old one.
 6. Record in the inventory and the advisory log: source, fingerprint, how it was verified.

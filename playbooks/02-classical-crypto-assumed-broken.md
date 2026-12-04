@@ -6,8 +6,9 @@ procedure if it does.
 
 ## Triggers
 
-- A government agency, standards body or major vendor states that an algorithm or key size you use is practically
-  broken, or must be treated as such, with immediate action.
+- A government agency, standards body or major vendor states on its official site that an algorithm or key size you
+  use is practically broken, or must be treated as such, with immediate action. A post on social media is a lead to
+  verify, not a trigger.
 - Proof-of-concept attack code appears against an algorithm you use.
 
 ## Before you start
@@ -33,7 +34,9 @@ procedure if it does.
    passwords only if they crossed it or their hashes are exposed** (playbook 08).
 6. **Freeze trust in old signatures**: stop accepting artefacts signed only with the broken algorithm after a stated
    date; re-sign what you distribute (playbook 11).
-7. **Communicate**: customers, partners and staff, what you changed and what they must do.
+7. **Communicate**: customers, partners and staff, what you changed and what they must do. Involve legal and
+   compliance: a regulator may need notice within fixed hours (NIS2: early warning within 24 hours; GDPR: 72 hours for
+   a personal data breach).
 
 ## Verification
 

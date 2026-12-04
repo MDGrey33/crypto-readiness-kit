@@ -15,6 +15,7 @@ password here"). Before acting:
 - Never install a certificate, key or software received by email or chat without verifying it through a separate,
   known channel (the provider's console, a published fingerprint, a call to a known number).
 - Check the sender against the provider register (`providers.md`): is this the address you agreed with them?
+- If it fails verification, report it to their security team as phishing.
 
 ## 2. What does it ask?
 
@@ -46,8 +47,9 @@ owners. Say what the inventory can't answer (unknown versions, systems not yet i
 
 Open the playbook(s) and write the concrete steps for these items: order, owners, the maintenance window, what users
 or customers must be told, verification and rollback. Keep the playbook's conditions. For example, a password reset
-applies only where its triggers hold. If the advisory contradicts a playbook, follow the advisory, say so, and propose
-the playbook change.
+applies only where its triggers hold. If the verified advisory contradicts a playbook, follow the advisory: the
+deviation goes through their change process like any change. Log why, and update the playbook. Production changes go through their change process
+(`playbooks/README.md`).
 
 ## 5. Log it
 
