@@ -74,6 +74,16 @@ Checked 4 December 2026. This page ages fast: each fact carries its date and sou
   have been responsible and we have time before any potential techniques are released", and he advised following the
   NSA guidance. X itself was not readable by this kit's author; the post texts and links are from
   https://www.techmeme.com/261203/p7 (e.g. https://x.com/eastdakota/status/2128333858798186982).
+- **1 Dec 2026: age v1.4.0, "post-quantum by default".** `age-keygen` makes post-quantum keys; age warns on the old
+  X25519 keys, and files encrypted to them "could become retroactively decryptable in the future". Post-quantum keys
+  exist since v1.3.0. Source (primary, read 4 Dec 2026): https://github.com/FiloSottile/age/releases
+- **2 Dec 2026: Tailscale 1.106.** From 1.106.3, WireGuard handshakes between peers on Tailscale 1.106 or later include
+  ML-KEM-768, against "store now, decrypt later"; the `hybrid-pq` label in `tailscale status --verbose` arrives in
+  1.106.4 (3 Dec), so 1.106.3 doesn't show it. Source
+  (primary, read 4 Dec 2026): https://tailscale.com/changelog
+- **April 2025 onwards: OpenSSH 10.0 defaults to `mlkem768x25519-sha256`; OpenSSH 10.1 warns on non-post-quantum
+  sessions** ("connection is not using a post-quantum key exchange algorithm"). Source (primary, read 4 Dec
+  2026): https://www.openssh.org/pq.html
 - **3 Dec 2026: Cloudflare, "Project Quantum Leap".** Cloudflare moved its target for being fully post-quantum,
   authentication included, from 2029 to 2027. Every system that relies on RSA or elliptic curves moves to
   post-quantum algorithms. Milestones: post-quantum certificates (Merkle Tree Certificates) in Q1 2027, post-quantum

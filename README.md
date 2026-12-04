@@ -86,7 +86,8 @@ restricted security documents: it maps your weak points. Claude Code also keeps 
 (`~/.claude/projects/`) with everything it read: protect them like the folder (full-disk encryption, and a short
 `cleanupPeriodDays` in its settings).
 
-Without Claude Code: start from `templates/inventory.md`, `reference/where-crypto-hides.md` and the `playbooks/`.
+Without Claude Code: start from `reference/first-steps-by-scenario.md` (first steps for a VPS, in-house servers, web
+servers and authentication services), `templates/inventory.md`, `reference/where-crypto-hides.md` and the `playbooks/`.
 
 ### The news watch
 
@@ -111,7 +112,7 @@ search provider (products and versions, not your host names).
 | `.claude/skills/` | `readiness-interview`, `crypto-inventory`, `readiness-plan`, `advisory-response`, `provider-contacts`, `news-watch`, `contribute` |
 | `playbooks/` | One file per kind of advisory, each with triggers, steps, verification and rollback |
 | `templates/` | Inventory, plan, provider register, provider message, advisory log, news log |
-| `reference/` | Current facts (dated), news sources, where cryptography hides, discovery commands, provider notification settings |
+| `reference/` | Current facts (dated), first steps by scenario, news sources, where cryptography hides, discovery commands, provider notification settings |
 | `docs/` | Threat model, enterprise security review and design decisions |
 | `SECURITY.md` | How to report a security problem in the kit |
 | `CONTRIBUTING.md` | What contributions help most and how to open a pull request |

@@ -30,7 +30,9 @@ A checklist of places inventories commonly miss. Use it with the `crypto-invento
   to RSA/ECC keys (harvest now, decrypt later).
 - **Email**: DKIM keys (often RSA-1024 or 2048), MTA-STS, S/MIME and PGP keys.
 - **DNSSEC** keys held by your DNS provider or registrar.
-- **VPN and remote access**: IPsec/IKE, WireGuard, SSL VPNs, SASE/ZTNA agents, site-to-site links with partners.
+- **Secrets encrypted in files and repositories**: SOPS, age, git-crypt, sealed secrets; old ciphertext stays in git
+  history and clones.
+- **VPN and remote access**: IPsec/IKE, WireGuard (and whether its pre-shared key is set), SSL VPNs, SASE/ZTNA agents, site-to-site links with partners.
 - **Hardware**: HSMs, smart cards, YubiKeys/security keys, TPMs, devices with burnt-in verification keys that can't be
   updated.
 - **Libraries**: the TLS library in each runtime and container base image, statically linked or vendored crypto

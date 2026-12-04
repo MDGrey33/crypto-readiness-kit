@@ -80,7 +80,7 @@ So the priorities are, in this order unless their situation says otherwise:
 | `contribute` | Turning what they learned into a contribution to this kit: generalised, with help taking out their details, as a pull request |
 
 Playbooks are in `playbooks/`, templates in `templates/`, reference material in `reference/` (the news sources in
-`reference/news-sources.md`). The kit is instructions only: there is no script of its own; the news watch runs as a Claude
+`reference/news-sources.md`; plain first steps for common setups in `reference/first-steps-by-scenario.md`). The kit is instructions only: there is no script of its own; the news watch runs as a Claude
 Code `/loop` you set up with them. People build their own local scripts from these instructions: when a user asks
 for a script (a discovery run, a scheduled check), write it for their machine in their own workspace, never into the
 kit.
