@@ -84,12 +84,13 @@ search provider (products and versions, not your host names).
 | Path | What |
 |---|---|
 | `CLAUDE.md` | How Claude works in this kit: interview first, read-only discovery, never copy secrets, dated facts |
-| `.claude/skills/` | `readiness-interview`, `crypto-inventory`, `readiness-plan`, `advisory-response`, `provider-contacts`, `news-watch` |
+| `.claude/skills/` | `readiness-interview`, `crypto-inventory`, `readiness-plan`, `advisory-response`, `provider-contacts`, `news-watch`, `contribute` |
 | `playbooks/` | One file per kind of advisory, each with triggers, steps, verification and rollback |
 | `templates/` | Inventory, plan, provider register, provider message, advisory log, news log |
 | `reference/` | Current facts (dated), news sources, where cryptography hides, discovery commands, provider notification settings |
 | `docs/` | Threat model and design decisions |
-| `CONTRIBUTING.md` | How to propose changes; merging needs the owner's review |
+| `CONTRIBUTING.md` | What contributions help most and how to open a pull request |
+| `LICENSE` | MIT |
 
 ## Limits
 
@@ -100,3 +101,12 @@ search provider (products and versions, not your host names).
 - Some sites refuse automated reading (on 4 December 2026: nsa.gov and x.com). Claude searches the web for news of
   them instead and says when what it reports is second-hand.
 - The kit is instructions only: no script of its own. The watch runs as a Claude Code `/loop` in an open session.
+  If you want scripts (a discovery run, a scheduled check), build your own local scripts from these instructions, or
+  ask Claude to write them for your machine in your own workspace.
+
+## Contributing and licence
+
+This kit is meant to be shared and improved by the industry: playbooks for specific products, provider advisory
+pages, corrections to dated facts. See [CONTRIBUTING.md](CONTRIBUTING.md); in Claude Code, the `contribute` skill
+helps you prepare a pull request. Questions and ideas go to the repository's Discussions. Licensed under the MIT
+licence ([LICENSE](LICENSE)).

@@ -1,2 +1,3 @@
-# Every change needs the owner's approving review before it is merged.
+# The code owner is asked to review every pull request. Merging requires a code owner's approving review, but the
+# owner, as the repository's administrator, can merge without one.
 * @MDGrey33
