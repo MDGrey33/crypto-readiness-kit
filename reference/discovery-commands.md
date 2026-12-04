@@ -1,0 +1,83 @@
+# Discovery commands (read-only)
+
+Run only on systems the user allowed, and say what you will run first. None of these change anything. Several need
+tools the user may not have installed; say so rather than guessing their output.
+
+## TLS endpoints
+
+```sh
+# Certificate details of a server (issuer, subject, key, validity)
+openssl s_client -connect HOST:443 -servername HOST </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -enddate -text | grep -E "Subject:|Issuer:|Not After|Public Key Algorithm|Public-Key"
+
+# Does it accept hybrid post-quantum key exchange? (needs OpenSSL 3.5 or newer locally)
+openssl s_client -connect HOST:443 -servername HOST -groups X25519MLKEM768 </dev/null 2>&1 | grep -E "Negotiated|Server Temp Key|Protocol"
+
+# Full scan of protocols, ciphers and groups
+testssl.sh --protocols --server-defaults --fs HOST:443     # https://testssl.sh ; --fs reports key exchange groups (older versions may not know post-quantum ones; the openssl line above checks those)
+nmap --script ssl-enum-ciphers -p 443 HOST
+
+# Certificates issued for your domains, including ones you did not know about (Certificate Transparency)
+curl -s "https://crt.sh/?q=%25.example.org&output=json" | python3 -m json.tool | grep -E '"common_name"|"not_after"|"issuer_name"' | head -50
+```
+
+## SSH
+
+```sh
+ssh -Q kex                                  # key exchange algorithms your client supports
+ssh -vv HOST exit 2>&1 | grep -E "kex: algorithm|host key algorithm"   # what was negotiated
+ssh-keyscan -t rsa,ecdsa,ed25519 HOST       # a server's host key types
+ssh-audit HOST                              # https://github.com/jtesta/ssh-audit
+for f in ~/.ssh/*.pub; do ssh-keygen -lf "$f"; done                    # your own key types and sizes
+```
+
+## Code and dependencies
+
+```sh
+# Crypto libraries and versions in a project (CycloneDX CBOM with cdxgen, https://github.com/CycloneDX/cdxgen)
+cdxgen -t <language> --include-crypto -o cbom.json .
+
+# Hard-coded algorithm names (review hits by reading them, a match isn't a finding by itself)
+grep -rInE "RSA|ECDSA|secp256|P-256|prime256v1|Ed25519|X25519|RS256|ES256|PKCS1|ECDH" --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=vendor .
+
+openssl version -a                         # OpenSSL on a host
+```
+
+## Cloud and identity (examples)
+
+```sh
+aws acm list-certificates --includes keyTypes=RSA_1024,RSA_2048,RSA_3072,RSA_4096,EC_prime256v1,EC_secp384r1,EC_secp521r1   # all AWS certificates with their key types (ACM lists only RSA_2048 by default)
+aws kms list-keys; aws kms describe-key --key-id <id>                   # KMS key specs
+gcloud kms keys list --keyring <ring> --location <loc>
+az keyvault certificate list --vault-name <vault>
+```
+
+## Common stacks
+
+```sh
+# nginx: protocols, key exchange groups and certificates it is configured with
+nginx -T 2>/dev/null | grep -E "ssl_protocols|ssl_ecdh_curve|ssl_conf_command|ssl_certificate |listen .*ssl"
+
+# PostgreSQL: TLS and password storage (psql as an admin)
+psql -c "SHOW ssl;" -c "SHOW ssl_min_protocol_version;" -c "SHOW password_encryption;"
+psql -c "SELECT ssl, version, cipher, count(*) FROM pg_stat_ssl GROUP BY 1,2,3;"   # what connected clients use
+grep -vE "^\s*(#|$)" "$(psql -Atc 'SHOW hba_file;')"                               # hostssl vs host, scram-sha-256 vs md5
+
+# AWS load balancers, CloudFront and RDS
+aws elbv2 describe-load-balancers --query 'LoadBalancers[].LoadBalancerArn' --output text
+aws elbv2 describe-listeners --load-balancer-arn <arn> --query 'Listeners[].[Port,Protocol,SslPolicy]'
+aws elbv2 describe-ssl-policies --names <policy> --query 'SslPolicies[].[Name,SslProtocols]'
+aws cloudfront get-distribution-config --id <id> --query 'DistributionConfig.ViewerCertificate'
+aws rds describe-db-instances --query 'DBInstances[].[DBInstanceIdentifier,CACertificateIdentifier]'
+
+# Okta (or any OIDC provider): public signing keys and their algorithms
+curl -s https://<your-org>.okta.com/oauth2/v1/keys | python3 -m json.tool | grep -E '"(kty|alg|kid)"'
+curl -s https://<your-org>.okta.com/.well-known/openid-configuration | python3 -m json.tool | grep -A3 signing_alg
+```
+
+## Secrets in plain view (locations only)
+
+```sh
+gitleaks detect --no-banner --redact     # https://github.com/gitleaks/gitleaks ; --redact keeps values out of output
+```
+
+Record what each command showed in the inventory: algorithm, size, where, date checked. Never paste a secret value.

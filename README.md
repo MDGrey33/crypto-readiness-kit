@@ -1,0 +1,102 @@
+# Crypto readiness kit
+
+A kit for system administrators who want to be ready when a cryptography advisory lands: "move to this API",
+"upgrade this library", "reissue your certificates", "reset your users' passwords", "here is your replacement
+certificate, install it now".
+
+It is built for [Claude Code](https://code.claude.com/docs) but its playbooks, templates and checklist
+([where cryptography hides](reference/where-crypto-hides.md)) are plain Markdown and work without it.
+
+## Why now (4 December 2026)
+
+- **30 Nov 2026:** Anthropic published a theoretical quantum attack on the structured lattices behind the new
+  post-quantum standards (ML-KEM, ML-DSA). The 21-member Cryptography Incident Review Group (CIRG) found it nowhere near
+  practical and advised continuing the move to post-quantum cryptography, at the highest security level each system
+  supports, with hybrids and crypto-agility.
+- **2 Dec 2026:** the NSA advised owners and vendors of US national security systems to move to post-quantum
+  cryptography immediately (advice others are following), citing disclosures by AI
+  companies of "recent discoveries that impact the security of some cryptographic systems currently in use". A joint
+  NSA, CISA and ONCD statement said this is not an "immediate and widespread threat", but that infrastructure must be
+  upgraded "expeditiously".
+- **2–3 Dec 2026:** Cloudflare's CEO: "Assume anything that uses RSA or Elliptic Curve cryptography". He said this is
+  separate from the lattice papers. Cloudflare moved its own full post-quantum deadline from 2029 to 2027.
+- **Deadlines already set:** NIST deprecates RSA and elliptic-curve algorithms after 2030 and disallows them after 2035
+  (NIST IR 8547, final, Oct 2026). Public TLS certificates are capped at 200 days now, 100 days from March 2027 and 47
+  days from March 2029.
+
+Nothing is known to be broken in practice as of 4 December 2026. The details behind the US guidance aren't public.
+The sensible response is to know what you have, plan the move off RSA and elliptic curves, and be reachable when a
+provider asks you to act. Sources and more: [reference/current-facts.md](reference/current-facts.md).
+
+## What it does
+
+1. **Interviews you** about what you want to safeguard: products, services, servers, accounts, the people who use them.
+2. **Builds your inventory** of everything that depends on cryptography, with your permission and read-only: passwords
+   and how they are stored, TLS certificates, SSH keys, VPNs, service-to-service authentication, tokens and single
+   sign-on, code and firmware signing, licence keys, backups and archives, data at rest, third-party accounts and the
+   libraries you ship. It records where secrets are, never their values.
+3. **Writes your plan:** what to address first (RSA and elliptic-curve key exchange on anything carrying long-lived
+   secrets, then signatures and certificates), what to ask each vendor, what can't be upgraded and needs isolating.
+4. **Gives you playbooks** for each kind of advisory: algorithm or library upgrade, API migration, certificate reissue,
+   vendor-issued replacement certificate, key rotation, password reset and re-enrolment, re-created accounts, data at
+   rest and archives, firmware and code signing, plus moving RSA/ECC to post-quantum and the emergency "classical
+   crypto assumed broken". Each has triggers, ordered steps, checks and rollback.
+5. **Makes you reachable:** it helps you tell each provider (CAs, cloud, identity, SaaS, software vendors) which address
+   to notify when action is needed, gives the steps for common providers and a message template, and keeps a register
+   of what was set where. Claude drafts the messages; you send them, or ask Claude to when it has the access.
+6. **Checks the news when you ask:** Claude reads government, standards, research and vendor sources and searches
+   for what has no feed (NSA, posts on X), compares with what it saw last time, tells you only what needs action for
+   your inventory, and proposes playbook updates. It keeps a news log in your folder so the next check knows what
+   is new.
+
+## How to use it
+
+```sh
+git clone https://github.com/MDGrey33/crypto-readiness-kit
+cd crypto-readiness-kit
+claude
+```
+
+Then say what you want, for example "help me get ready for the post-quantum advisories" or "an email from our CA says
+our certificates will be revoked in 5 days". Claude reads `CLAUDE.md`, asks what you want to safeguard and works
+through the skills in `.claude/skills/`. Your inventory and plan go into a folder you choose (`my-readiness/` by
+default). Keep that folder private: it maps your weak points.
+
+Without Claude Code: start from `templates/inventory.md`, `reference/where-crypto-hides.md` and the `playbooks/`.
+
+### The news watch
+
+After your inventory, Claude offers to keep watching the news for you (the `news-watch` skill). It helps you choose
+the **topics** to listen for (your systems and versions, the algorithms you rely on, your providers) and the
+**channels** to follow (government, standards, research and vendor sources from `reference/news-sources.md`, your
+providers' advisories, people you follow). It writes your watch to `my-readiness/news-watch.md` and loops it with
+Claude Code's `/loop`, daily by default. Each check reads the channels, searches for what has no feed (NSA, posts
+on X), compares with `my-readiness/news-log.md` and tells you only what needs action. You can also ask any time:
+"check the crypto news".
+
+A `/loop` runs only while that Claude Code session is open, and expires after 30 days (7 days on versions before
+2.1.330); Claude notes the date and reminds you to renew it. For a watch that runs without an open session, ask
+Claude about Desktop or cloud scheduled tasks. Each check uses your Claude usage and sends search terms to the web
+search provider (products and versions, not your host names).
+
+## What's in the folder
+
+| Path | What |
+|---|---|
+| `CLAUDE.md` | How Claude works in this kit: interview first, read-only discovery, never copy secrets, dated facts |
+| `.claude/skills/` | `readiness-interview`, `crypto-inventory`, `readiness-plan`, `advisory-response`, `provider-contacts`, `news-watch` |
+| `playbooks/` | One file per kind of advisory, each with triggers, steps, verification and rollback |
+| `templates/` | Inventory, plan, provider register, provider message, advisory log, news log |
+| `reference/` | Current facts (dated), news sources, where cryptography hides, discovery commands, provider notification settings |
+| `docs/` | Threat model and design decisions |
+| `CONTRIBUTING.md` | How to propose changes; merging needs the owner's review |
+
+## Limits
+
+- This is a preparation kit, not an audit or a guarantee. It finds what you let it see.
+- Facts are as of 4 December 2026 and will age; the news check and the dated facts page are there to keep up.
+- Provider settings pages change; each entry in `reference/provider-notification-settings.md` has the date it was
+  checked and a link to the provider's documentation.
+- Some sites refuse automated reading (on 4 December 2026: nsa.gov and x.com). Claude searches the web for news of
+  them instead and says when what it reports is second-hand.
+- The kit is instructions only: no script of its own. The watch runs as a Claude Code `/loop` in an open session.

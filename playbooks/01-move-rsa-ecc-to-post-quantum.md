@@ -1,0 +1,57 @@
+# 01 Move RSA and elliptic-curve uses to post-quantum
+
+The proactive migration. As of 4 December 2026 this is the main recommendation: NSA (2 Dec 2026) advises an
+immediate push to post-quantum cryptography, NIST deprecates RSA and elliptic curves after 2030, and Cloudflare's CEO
+said to "assume anything that uses RSA or Elliptic Curve cryptography".
+
+## Triggers
+
+- An advisory or regulator tells you to transition to post-quantum cryptography, or sets a date.
+- Your inventory shows RSA, DH, ECDH, ECDSA or EdDSA protecting data that must stay secret for years, or identities
+  that others rely on.
+- A provider announces post-quantum support you can switch on.
+
+## Before you start
+
+- Inventory done for the systems in scope; each quantum-vulnerable item has an owner.
+- Know your software versions: post-quantum key exchange needs, for example, OpenSSL 3.5+ (offers ML-KEM and prefers
+  `X25519MLKEM768` by default), OpenSSH 9.9+ (`mlkem768x25519-sha256`, default from 10.0), current browsers, current
+  Go/Java/.NET runtimes, or your vendor's PQ release.
+- A test environment, or a canary host, and a way to see which algorithm each connection negotiated.
+- Clients you don't control (old devices, partners): know them, because a server that only offers post-quantum options would
+  lock them out. Hybrids keep classical clients working.
+
+## Steps
+
+1. **Key exchange first** (harvest-now-decrypt-later): enable hybrid groups on TLS 1.3 servers, proxies, load balancers
+   and CDNs (`X25519MLKEM768`; consider `SecP384r1MLKEM1024` / ML-KEM-1024 where long-lived secrecy matters and
+   performance allows). Move remaining TLS 1.2 endpoints to 1.3. Then SSH (`mlkem768x25519-sha256`), VPN/IPsec (vendor PQ
+   options, RFC 9370 style hybrid IKEv2), internal service-to-service TLS and database connections.
+2. **Make algorithm choices configuration**, not code, wherever you touch them (crypto-agility). Record each in the
+   inventory.
+3. **Re-protect long-lived stored data** whose keys are wrapped or exchanged with RSA/ECC (playbook 10).
+4. **Signatures** as your platforms support them: code signing, firmware, internal CAs, SSO/JWT signing, licence
+   signing. Plan ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), hybrid or dual-signed where verifiers are mixed. Keep the
+   ability to rotate classical keys quickly in the meantime (playbook 07, 11).
+5. **Public TLS certificates**: post-quantum WebPKI certificates depend on browsers and CAs (for example Merkle Tree
+   Certificates, piloted in 2026). Follow your CA's and CDN's dates, and make issuance fully automated now (playbook 05).
+6. **Vendors**: ask each for its post-quantum plan and date (provider register). Put post-quantum requirements into
+   purchases and renewals (NSA: specify CNSA 2.0 in acquisitions, for US national security systems).
+7. **What can't move**: isolate it, monitor it, set a replacement date.
+
+## Verification
+
+- TLS: `openssl s_client -connect host:443 -groups X25519MLKEM768` (OpenSSL 3.5+) connects; or `testssl.sh` shows the
+  hybrid group; browsers' developer tools (Security tab) show the key exchange; your CDN's analytics show the share of
+  post-quantum connections.
+- SSH: `ssh -vv host 2>&1 | grep "kex: algorithm"` shows `mlkem768x25519-sha256` (or `sntrup761x25519-sha512`).
+- Classical-only clients that must keep working still connect (test with one).
+- Inventory rows updated: algorithm, date changed, verified by whom.
+
+## Rollback
+
+- Remove the hybrid group from the server's preferred list (keep classical groups enabled throughout; they are the
+  fallback). Reload; confirm the affected clients connect.
+- For signatures: keep classical signatures valid alongside new ones until every verifier accepts the new ones; roll
+  back by publishing the classical-signed artefact.
+- Note what broke (some middleboxes mishandle large hybrid key shares) and the fix before retrying.
