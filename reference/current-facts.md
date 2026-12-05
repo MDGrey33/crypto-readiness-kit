@@ -1,9 +1,9 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026. This page ages fast: each fact carries its date and source. The news check
-(the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
+Checked 4 December 2026; updated 5 December 2026. This page ages fast: each fact carries its date and source. The
+news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
-## The short version (4 December 2026)
+## The short version (4 December 2026, point 5 added 5 December)
 
 1. **Two separate things happened in one week.** On 30 November Anthropic published a *theoretical* quantum attack on
    the structured lattices behind the new post-quantum standards (ML-KEM, ML-DSA). Experts say it is nowhere near
@@ -19,6 +19,11 @@ Checked 4 December 2026. This page ages fast: each fact carries its date and sou
 4. **No one has published a practical break of RSA or elliptic curves** as of this date, and US agencies say there is no "immediate and
    widespread threat". The details behind the 2 December guidance are not public. Prepare now, so that an advisory
    saying "do X now" finds you with an inventory and a plan.
+5. **On 3 December browsers and certificate authorities started acting.** Chrome will stop trusting certificate
+   authorities whose keys use the P-256 curve from 15 March 2027, so certificates that chain to one need replacing
+   before then. Mozilla wrote that it understands there has been "a substantial advance in classical cryptanalysis" of
+   at least one widely deployed public-key system. Certificate authorities are moving to larger keys, and NIST will
+   bring its deprecation dates forward. If you run websites, check your certificate chains now (playbook 05).
 
 ## Facts
 
@@ -84,6 +89,27 @@ Checked 4 December 2026. This page ages fast: each fact carries its date and sou
 - **April 2025 onwards: OpenSSH 10.0 defaults to `mlkem768x25519-sha256`; OpenSSH 10.1 warns on non-post-quantum
   sessions** ("connection is not using a post-quantum key exchange algorithm"). Source (primary, read 4 Dec
   2026): https://www.openssh.org/pq.html
+- **6 Oct 2026: OpenSSH 10.6 enables the hybrid post-quantum signature algorithm `ssh-mldsa44-ed25519`**
+  (ML-DSA-44 combined with Ed25519). It no longer uses the `@openssh.com` suffix of the earlier experimental
+  version: "Keys generated with the previous experimental support must be regenerated and/or removed." Source
+  (primary, read 5 Dec 2026): https://www.openssh.org/releasenotes.html
+- **2 Dec 2026: joint statement by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle.** "We
+  strongly support the guidance issued by the U.S. government" urging organisations to move to post-quantum
+  cryptography. Source (primary, read 5 Dec 2026): https://openai.com/index/joint-statement-post-quantum-cryptography
+- **2 Dec 2026: UK NCSC.** Its CEO said organisations with high-value data, critical systems or complex technical
+  dependencies should work towards the NCSC's migration timelines, "with a particular focus on completing the highest
+  priority actions by 1st January 2031" (1 January 2031). Source (primary, read 5 Dec 2026):
+  https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+- **3 Dec 2026: Germany's BSI.** On present information it sees "keine unmittelbare und großflächige Gefährdung" (no
+  immediate and widespread threat) to the cryptography in standard use, and urges a quick move to post-quantum
+  cryptography. If AI models make further major advances against classical cryptography, earlier timelines would have
+  to be "deutlich verkürzt" (shortened considerably). Source (primary, read 5 Dec 2026):
+  https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html
+- **3 Dec 2026: Mozilla.** "The nature of the discoveries has not been disclosed to Mozilla, but we understand there
+  has been a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem."
+  Firefox will keep preferring hybrid post-quantum key exchange (X25519MLKEM768) and will put the stronger P-384 curve
+  ahead of X25519 and P-256 where hybrid post-quantum is unavailable. Source (primary, read 5 Dec 2026):
+  https://blog.mozilla.org/en/mozilla/post-quantum-transition/
 - **3 Dec 2026: Cloudflare, "Project Quantum Leap".** Cloudflare moved its target for being fully post-quantum,
   authentication included, from 2029 to 2027. Every system that relies on RSA or elliptic curves moves to
   post-quantum algorithms. Milestones: post-quantum certificates (Merkle Tree Certificates) in Q1 2027, post-quantum
@@ -91,6 +117,25 @@ Checked 4 December 2026. This page ages fast: each fact carries its date and sou
   2027. Source (primary, read 4 Dec 2026): https://blog.cloudflare.com/project-quantum-leap/
 
 ### Standards and deadlines
+
+- **3 Dec 2026: Chrome will stop trusting CA keys that use ECDSA P-256 from 15 Mar 2027.** "Websites whose
+  certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome. The new
+  certificate must be issued by a CA that does not use an ECDSA P-256 key, ideally one that is CNSA 1.0 compliant."
+  After that date Chrome shows a full-page warning on such sites. Chrome also "strongly encourage[s]" sites to move
+  their own keys off P-256 and to adopt hybrid key agreement (X25519MLKEM768). Source (primary, read 5 Dec 2026):
+  https://blog.google/security/keeping-https-connections-safe-in-chrome/
+- **3 Dec 2026: NIST statement.** NIST "remains confident in the security of our post-quantum cryptography
+  standards", says organisations "should aggressively accelerate their planned transition to post quantum
+  cryptography", and "will soon release a revised and more aggressive deprecation timeline". Source (primary, read
+  5 Dec 2026): https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+- **3 Dec 2026: Let's Encrypt.** It aims to make post-quantum Merkle Tree Certificates generally available in early
+  February 2027. Its ECDSA roots and intermediates use 384-bit keys. It recommends that ACME clients requesting ECDSA
+  certificates default to 384-bit keys, and those requesting RSA certificates default to 3072-bit keys. Source
+  (primary, read 5 Dec 2026): https://letsencrypt.org/2026/12/03/crypto-algorithms.html
+- **Dec 2026 (page updated 4 Dec 2026): Google Trust Services** "will temporarily stop ECDSA issuance until new ECDSA
+  intermediates using NIST P-384 or higher keys are deployed", and plans a Merkle Tree Certificate test endpoint in
+  January 2027. Source (primary, read 5 Dec 2026):
+  https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults
 
 - **27 Oct 2026: NIST IR 8547 (final), "Transition to Post-Quantum Cryptography Standards".** RSA, ECDSA, EdDSA,
   finite-field and elliptic-curve Diffie-Hellman and RSA key establishment, at every approved strength (so P-256,
@@ -116,9 +161,13 @@ Checked 4 December 2026. This page ages fast: each fact carries its date and sou
   email. Don't rely on a CA's email to tell you a certificate is about to expire; monitor it yourself. Source:
   https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended.html
 
-## What is not known (4 December 2026)
+## What is not known (5 December 2026)
 
 - What the 2 December disclosures are, which algorithms or key sizes they affect, and when (if ever) details will be
-  published. The NSA texts do not name RSA or elliptic curves; Cloudflare's CEO did.
+  published. The NSA texts do not name RSA or elliptic curves; Cloudflare's CEO did. Mozilla says only "at least one
+  widely deployed public-key cryptosystem". The cryptographer Filippo Valsorda reads the NSA advisory as saying that
+  "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we
+  thought; RSA and P-384 might be fine as an interim solution" (https://words.filippo.io/nsa-advisory/, 2 Dec 2026,
+  read 5 Dec 2026). That is one expert's reading, not a statement by an agency or a vendor.
 - Whether the NSA advisory PDF says more than its press coverage (not read at source here).
 - How quickly the lattice attack will be improved. CIRG expects improvements.
