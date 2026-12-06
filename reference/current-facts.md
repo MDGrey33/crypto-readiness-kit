@@ -1,6 +1,6 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 5 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 6 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
 ## The short version (4 December 2026, point 5 added 5 December)
@@ -110,6 +110,14 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   Firefox will keep preferring hybrid post-quantum key exchange (X25519MLKEM768) and will put the stronger P-384 curve
   ahead of X25519 and P-256 where hybrid post-quantum is unavailable. Source (primary, read 5 Dec 2026):
   https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+- **5 Dec 2026: OpenAI and Anthropic joint statement.** "In recent months, while testing unreleased models,
+  researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the
+  internet." The findings "do not
+  affect NIST's post-quantum standards and they aren't an immediate threat to the public"; they are "unrelated to
+  Anthropic's recent papers on lattice cryptography", and the US government "referred to these discoveries in its
+  December 2 announcement". Both companies are bringing the migration of their own systems forward to "the first half
+  of 2027" and are "not publishing our methods or exact discovery timelines". Source (primary, read 6 Dec 2026):
+  https://openai.com/index/joint-statement-recent-advances-cryptography
 - **3 Dec 2026: Cloudflare, "Project Quantum Leap".** Cloudflare moved its target for being fully post-quantum,
   authentication included, from 2029 to 2027. Every system that relies on RSA or elliptic curves moves to
   post-quantum algorithms. Milestones: post-quantum certificates (Merkle Tree Certificates) in Q1 2027, post-quantum
@@ -132,9 +140,11 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   February 2027. Its ECDSA roots and intermediates use 384-bit keys. It recommends that ACME clients requesting ECDSA
   certificates default to 384-bit keys, and those requesting RSA certificates default to 3072-bit keys. Source
   (primary, read 5 Dec 2026): https://letsencrypt.org/2026/12/03/crypto-algorithms.html
-- **Dec 2026 (page updated 4 Dec 2026): Google Trust Services** "will temporarily stop ECDSA issuance until new ECDSA
-  intermediates using NIST P-384 or higher keys are deployed", and plans a Merkle Tree Certificate test endpoint in
-  January 2027. Source (primary, read 5 Dec 2026):
+- **Dec 2026 (page updated 5 Dec 2026): Google Trust Services** "will temporarily stop ECDSA issuance until new ECDSA
+  intermediates using NIST P-384 or higher keys are deployed", and "will revoke all P-256 intermediates within the next
+  90 days" (no date given; this sentence was added on 5 Dec). Its ECDSA roots use P-384 keys and its current ECDSA
+  issuing intermediates P-256. It plans a Merkle Tree Certificate test endpoint in January 2027. Source (primary, read
+  6 Dec 2026):
   https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults
 
 - **27 Oct 2026: NIST IR 8547 (final), "Transition to Post-Quantum Cryptography Standards".** RSA, ECDSA, EdDSA,
@@ -161,11 +171,13 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   email. Don't rely on a CA's email to tell you a certificate is about to expire; monitor it yourself. Source:
   https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended.html
 
-## What is not known (5 December 2026)
+## What is not known (6 December 2026)
 
 - What the 2 December disclosures are, which algorithms or key sizes they affect, and when (if ever) details will be
   published. The NSA texts do not name RSA or elliptic curves; Cloudflare's CEO did. Mozilla says only "at least one
-  widely deployed public-key cryptosystem". The cryptographer Filippo Valsorda reads the NSA advisory as saying that
+  widely deployed public-key cryptosystem". OpenAI and Anthropic confirmed on 5 Dec 2026 that the discoveries are
+  theirs and do not affect NIST's post-quantum standards, but did not name the algorithms either. The cryptographer
+  Filippo Valsorda reads the NSA advisory as saying that
   "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we
   thought; RSA and P-384 might be fine as an interim solution" (https://words.filippo.io/nsa-advisory/, 2 Dec 2026,
   read 5 Dec 2026). That is one expert's reading, not a statement by an agency or a vendor.
