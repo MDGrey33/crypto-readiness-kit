@@ -8,7 +8,7 @@ Facts used as of <date> (see the kit's `reference/current-facts.md`).
 | What | Inventory rows | Owner | By | Status |
 |---|---|---|---|---|
 | Set the security notification address at every provider (provider-contacts) | providers | | | |
-| Set up the news watch (topics, channels, interval; looped with `/loop`) | | | | |
+| Set up the news watch (topics, channels, interval; a scheduled task) | | | | |
 | Enable hybrid post-quantum key exchange where it is a configuration change | | | | |
 | Automate certificate renewal (ACME) everywhere it isn't | | | | |
 

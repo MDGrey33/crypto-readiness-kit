@@ -40,7 +40,7 @@ support". Prefer hybrids (classical plus post-quantum) during the transition.
 
 ## What the plan contains
 
-- **Now (this month):** inventory gaps to close, provider contacts set, the news watch set up and looping, playbooks reviewed, quick
+- **Now (this month):** inventory gaps to close, provider contacts set, the news watch set up and scheduled, playbooks reviewed, quick
   wins (enable hybrid key exchange where it is a configuration change, turn on automated certificate renewal).
 - **Next (this quarter):** the high-priority migrations above with owners and dates.
 - **Later (by 2030):** everything else. NIST deprecates RSA and elliptic curves after 2030 and disallows them after

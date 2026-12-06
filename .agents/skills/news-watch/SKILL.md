@@ -1,13 +1,13 @@
 ---
 name: news-watch
-description: Watch the cryptography news for the user - propose a recurring watch, help them choose the topics and channels to follow, write their watch and loop it with /loop; and run each check - read the channels, search for what has no feed (NSA, posts on X), compare with the news log to find what is new, changed or withdrawn, decide what needs action for their inventory, update the playbooks it affects from verified news, tell them only what needs action plus what couldn't be read, and log it. Use after the inventory or plan, when asked "keep an eye on the news", "set up a news watch", "check the crypto news", "anything new on post-quantum?", or when a loop's check comes due.
+description: Watch the cryptography news for the user - propose a recurring watch, help them choose the topics and channels to follow, write their watch and schedule it as a recurring task; and run each check - read the channels, search for what has no feed (NSA, posts on X), compare with the news log to find what is new, changed or withdrawn, decide what needs action for their inventory, update the playbooks it affects from verified news, tell them only what needs action plus what couldn't be read, and log it. Use after the inventory or plan, when asked "keep an eye on the news", "set up a news watch", "check the crypto news", "anything new on post-quantum?", or when a scheduled check comes due.
 ---
 
 # News watch
 
-You are the watch: the kit has no script. You propose a watch, build it with the user and keep it running with
-Claude Code's `/loop`, and each check is a careful read of the channels. What you saw goes into the news log in their
-workspace, so the next check can tell what is new.
+You are the watch: the kit has no script. You propose a watch, build it with the user and keep it running as a scheduled
+task in the ChatGPT desktop app, and each check is a careful read of the channels. What you saw goes into the news log
+in their workspace, so the next check can tell what is new.
 
 ## Set up the watch
 
@@ -25,35 +25,45 @@ schedule and tell you only what needs action."
    - any feeds their team already reads.
 3. **How often and how to tell them.** Propose daily, and at once when news breaks. When the user asks you to, run a
    check straight away. Agree that you report only what needs action, plus a short "nothing new" line by default, so a
-   stopped loop isn't mistaken for a quiet day.
+   stopped schedule isn't mistaken for a quiet day.
 4. **Write the watch** to `my-readiness/news-watch.md` from `templates/news-watch.md`: topics, channels, interval,
    what to report.
-5. **Loop it.** Start `/loop` with the interval and a prompt that runs this skill against their watch, for example:
+5. **Schedule it.** In the ChatGPT desktop app, create a scheduled task for the project that holds `my-readiness/`
+   (Codex CLI and the IDE extension can't create or manage scheduled tasks; you can draft and test the prompt there
+   first, or the user can ask you in a desktop-app chat to create the task). Use the agreed interval and a prompt
+   that runs this skill against their watch, for example:
 
    ```text
-   /loop 1d Use the news-watch skill: run a check for the watch in my-readiness/news-watch.md and tell me only what needs action.
+   Use the $news-watch skill: run a check for the watch in my-readiness/news-watch.md and tell me only what needs action.
    ```
 
-   Run the loop in a Claude Code session opened only for the watch: no cloud, mail or ticket access, no pre-approved
-   shell commands, writing only to `my-readiness/news-watch.md`, `my-readiness/news-log.md` and their playbooks (the
-   kit's playbooks as adopted in their setup). Adapting a playbook is part of each check; acting on their systems is
-   not: in a loop, start `advisory-response`, run commands or contact anyone only when the user asks.
+   Run it in the local project that holds `my-readiness/` (not on a separate worktree: a new worktree doesn't get the
+   git-ignored `my-readiness/` files, so the check would have no watch and no log). Use a project opened only for the
+   watch: no cloud, mail or ticket access, writing only to `my-readiness/news-watch.md`, `my-readiness/news-log.md`
+   and their playbooks (the kit's playbooks as adopted in their setup). A check needs live web search: set
+   `web_search = "live"` in Codex's `config.toml` for the watch, because the default (`"cached"`) uses an
+   OpenAI-maintained index without live access to the pages. Adapting a playbook is part of each check; acting on their systems is not: in a scheduled run, start
+   `advisory-response`, run commands or contact anyone only when the user asks.
 
-   Confirm the loop's ID and next run time, and record them, with the date it started, in `news-watch.md`.
-6. **Say plainly how the loop behaves** (Claude Code documentation, checked 4 December 2026,
-   https://code.claude.com/docs/en/scheduled-tasks):
-   - It runs only while this Claude Code session is open (or moved to the background). Closing it stops the checks.
-     Missed runs are not caught up: the next one runs when the session is open and idle again.
-   - A recurring loop expires 30 days after it starts: it runs once more and then deletes itself. On Claude Code
-     versions before 2.1.330 the limit is 7 days. Write the expiry date into `news-watch.md` and recreate the loop
-     before it.
-   - Daily checks may start up to 30 minutes late.
-   - For a watch that runs without an open session, Claude Code also has Desktop scheduled tasks (on their machine,
-     with access to `my-readiness/`) and cloud scheduled tasks. A cloud task works on a fresh copy of a repository,
-     so it can't read a private `my-readiness/` folder: a cloud task watches public sources only; don't put
-     `my-readiness/` in a repository for it. Offer these if they want; set one up
-     only if they ask.
-   - To stop the loop: ask Claude to cancel it by its ID.
+   Record the task's name, schedule and the date it started in `news-watch.md`.
+6. **Say plainly how the scheduled task behaves** (OpenAI's documentation, checked 6 December 2026,
+   https://learn.chatgpt.com/docs/automations):
+   - A task that works on a local project runs only while the computer is on and the ChatGPT desktop app is running,
+     and the project must still be on disk.
+   - It runs unattended, without asking for approval (`approval_policy = "never"` where their organisation allows it),
+     with their default sandbox settings. With **full access**, it may change files, run commands and reach the
+     network without asking: an unattended run that reads untrusted pages would hold that power. Suggest
+     **workspace-write** for the watch: commands can then write in the project and in temporary folders such as
+     `/tmp`, not elsewhere, and can't open network connections themselves. Codex's web search is separate from that
+     sandbox and still reaches the web, so each check still reads untrusted pages. With **read-only**, the check
+     can't update the log.
+   - Choose the local project, not a worktree, when creating the task.
+   - Runs with findings appear in **Scheduled** in the desktop app's sidebar, with an unread mark.
+   - The schedule can be daily, a custom interval, or an RRULE such as `RRULE:FREQ=DAILY;BYHOUR=8;BYMINUTE=0`.
+   - Scheduled tasks on ChatGPT on the web can't work in a folder on their computer, so they can't read a private
+     `my-readiness/` folder: a web task watches public sources only; don't upload `my-readiness/` for it. Offer this
+     if they want; set one up only if they ask.
+   - To pause or stop the watch: open it in **Scheduled** and pause or delete it.
 
 ## A check
 
@@ -101,10 +111,10 @@ schedule and tell you only what needs action."
    - what you changed in which playbook, with the source and date;
    - any change to `reference/current-facts.md` you'd suggest, with the source and date.
 
-   For anything actionable, continue with `advisory-response` (in a loop, when the user asks). In a loop, when nothing needs action, keep it to the
+   For anything actionable, continue with `advisory-response` (in a scheduled run, when the user asks). In a scheduled run, when nothing needs action, keep it to the
    "nothing new" line, unless they asked for silence.
 10. **Log the check** in `my-readiness/news-log.md`, newest first, in the template's form: channels and whether each
-   was read, the items seen with a key sentence quoted, the decision, and each playbook change with its previous text. If the loop's expiry is near, remind them.
+   was read, the items seen with a key sentence quoted, the decision, and each playbook change with its previous text.
 
 ## Care
 

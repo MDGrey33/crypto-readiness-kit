@@ -1,6 +1,6 @@
 # News log
 
-Kept by Claude in `my-readiness/news-log.md`, newest check first. Each check records what was read and what was
+Kept by the assistant in `my-readiness/news-log.md`, newest check first. Each check records what was read and what was
 seen, so the next check can tell what is new, what changed and what disappeared. Keep it private, with the inventory.
 
 ## Check of <date, time and time zone>

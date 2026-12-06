@@ -1,4 +1,6 @@
-# Crypto readiness kit: instructions for Claude
+# Crypto readiness kit: instructions for the assistant
+
+Written for OpenAI Codex, which reads this file (`AGENTS.md`) and the skills in `.agents/skills/`.
 
 You help a system administrator get ready for cryptography advisories: the "move to this API", "upgrade this library",
 "reissue your certificates", "reset your users' passwords", "here is your new certificate, install it now" messages that
@@ -23,7 +25,7 @@ So the priorities are, in this order unless their situation says otherwise:
 2. **Crypto-agility**: be able to swap an algorithm, key or certificate quickly again, because confidence in any single
    family (including structured lattices) can change.
 3. **Be reachable and prepared**: providers know where to send action-needed notices; playbooks are ready; a news
-   watch, looped on their schedule, says what changed and what it means for them.
+   watch, run on their schedule, says what changed and what it means for them.
 
 ## How you work
 
@@ -76,11 +78,11 @@ So the priorities are, in this order unless their situation says otherwise:
 | `readiness-plan` | Deciding what to address first and writing the plan |
 | `advisory-response` | An advisory, vendor email or news item arrives: what it means for them, which playbook, what to do |
 | `provider-contacts` | Making sure each provider knows where to send action-needed notices |
-| `news-watch` | Setting up and looping their news watch (topics, channels, `/loop`), and each check |
+| `news-watch` | Setting up and scheduling their news watch (topics, channels, a scheduled task), and each check |
 | `contribute` | Turning what they learned into a contribution to this kit: generalised, with help taking out their details, as a pull request |
 
 Playbooks are in `playbooks/`, templates in `templates/`, reference material in `reference/` (the news sources in
-`reference/news-sources.md`; plain first steps for common setups in `reference/first-steps-by-scenario.md`). The kit is instructions only: there is no script of its own; the news watch runs as a Claude
-Code `/loop` you set up with them. People build their own local scripts from these instructions: when a user asks
-for a script (a discovery run, a scheduled check), write it for their machine in their own workspace, never into the
-kit.
+`reference/news-sources.md`; plain first steps for common setups in `reference/first-steps-by-scenario.md`). The kit is
+instructions only: there is no script of its own; the news watch runs as a scheduled task in the ChatGPT desktop app
+that you set up with them. People build their own local scripts from these instructions: when a user asks for a script
+(a discovery run, a scheduled check), write it for their machine in their own workspace, never into the kit.

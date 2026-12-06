@@ -23,7 +23,7 @@ deviation goes through your change process like any change. Log why and update t
 
 - **Verify the advisory first** (`advisory-response` step 1). Attackers imitate exactly these messages.
 - **Changes go through your change process**: a change record, the approver named in your plan, a window and a tested
-  rollback; in an emergency, your emergency change procedure. With Claude, your request to make the change, within what
+  rollback; in an emergency, your emergency change procedure. With the assistant, your request to make the change, within what
   that process approved, is the go-ahead; on production it says what each command does as it runs it, and stops if
   the system doesn't respond as the plan expects.
 - **Change one thing at a time where you can, and keep the old path until the new one is verified.** Most rollbacks

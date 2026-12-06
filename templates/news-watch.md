@@ -1,6 +1,6 @@
 # News watch: <organisation>
 
-Written with Claude (the `news-watch` skill) in `my-readiness/news-watch.md`. Keep it private, with the inventory.
+Written with the assistant (the `news-watch` skill) in `my-readiness/news-watch.md`. Keep it private, with the inventory.
 Each check reads this file, so edit it whenever your systems, providers or interests change.
 
 ## Topics: what to listen for
@@ -24,9 +24,9 @@ Each check reads this file, so edit it whenever your systems, providers or inter
 - **Report:** only what needs action, with systems, deadline and playbook; <"plus one line when nothing is new", or
   "nothing when nothing is new">.
 
-## The loop
+## The schedule
 
-- **Started:** <date and time>, in <which machine and session>.
-- **Loop ID and next run:** <id> / <time>.
-- **Expires:** <start + 30 days; + 7 days before Claude Code 2.1.330>. **Recreate by:** <a day before>.
-- **Durable alternative** (Desktop or cloud scheduled task): <none / which, set up when>.
+- **Started:** <date and time>, on <which machine>.
+- **Scheduled task:** <name in the ChatGPT desktop app's Scheduled view> / <schedule, e.g. daily at 08:00>.
+- **Runs in:** the local project holding `my-readiness/`; sandbox: <workspace-write>; web search: <live>.
+- **Web task for public sources** (ChatGPT on the web): <none / which, set up when>.

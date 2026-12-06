@@ -2,6 +2,9 @@
 
 Date: 4 December 2026.
 
+**Superseded in part by 0004 (6 December 2026):** the kit is Codex-first, and the watch is now a scheduled task in the
+ChatGPT desktop app rather than a Claude Code loop. Setting up the watch with the user is unchanged.
+
 **Context.** Under 0002 the news check ran only when someone asked, so a user could miss news by forgetting. The
 kit's author: "It can launch /loop it proposes it to the user and helps them define the topics and channels to listen
 to and builds it for them then loops it".

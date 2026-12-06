@@ -1,7 +1,7 @@
 # Message to a provider: where to send security and action-needed notices
 
 Use when the provider's console has no security or technical contact setting, or when a vendor has no console. Send it
-through their support or account-manager channel. You send it, or Claude does when you ask it to and it has the access.
+through their support or account-manager channel. You send it, or the assistant does when you ask it to and it has the access.
 
 ---
 

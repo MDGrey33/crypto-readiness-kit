@@ -1,5 +1,17 @@
 # Enterprise security review of the kit's instructions (4 December 2026)
 
+> **Since 6 December 2026 the kit is Codex-first** ([decision 0004](decisions/0004-codex-first.md)): `CLAUDE.md` is
+> now `AGENTS.md`, the skills moved from `.claude/skills/` to `.agents/skills/`, and the news watch is a scheduled
+> task in the ChatGPT desktop app instead of Claude Code's loop command. The findings below were made on the Claude
+> Code version and name its files. The controls they led to carry over, with one change, for the watch (row 3): the
+> loop ran in a Claude Code session with no pre-approved commands. A Codex scheduled task runs unattended without
+> asking for approval (`approval_policy = "never"` where the organisation allows it), with the user's default sandbox.
+> With full access, it may change files, run commands and reach the network without asking, while it reads untrusted
+> pages and the inventory. The news-watch skill now suggests workspace-write for the watch project (commands can write
+> in the project and in temporary folders such as `/tmp`, and can't open network connections themselves; Codex's web
+> search is separate from that sandbox and still reads untrusted pages), and says what full access means. That is
+> advice to the user, not a control the kit enforces. This review was not repeated for the Codex version.
+
 Every instruction in the kit (README and its setup block, CLAUDE.md, the seven skills, the playbooks, the reference
 pages and templates) was read as an enterprise security specialist would read it before letting sysadmins use it with
 an AI assistant. This page lists what such a reviewer could object to, and what was changed. Severity is the
@@ -51,9 +63,11 @@ The kit does these by design; a cautious organisation can adopt them more narrow
 
 These change how the kit itself works, so they are decisions rather than text fixes:
 
-1. **Enforced controls.** Most controls above are instructions to the model. A Claude Code permissions example
-   (deny reading secret files, ask before shell commands, no web access in discovery sessions) would enforce them,
-   but it is configuration, beyond "instructions only".
+1. **Enforced controls.** Most controls above are instructions to the model. A Codex configuration example would
+   enforce them: a read-only sandbox or permission profile, asking before commands, no web access in discovery
+   sessions (OpenAI's recommended configuration for security work:
+   https://learn.chatgpt.com/docs/cyber-safety/recommended-configuration). It is configuration, beyond "instructions
+   only".
 2. **A trustworthy version to pin.** Required review for every merge and signed release tags would give users a
    reviewed version to point their setup at.
 
