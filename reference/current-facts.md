@@ -171,6 +171,33 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   email. Don't rely on a CA's email to tell you a certificate is about to expire; monitor it yourself. Source:
   https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended.html
 
+### If ML-KEM weakens: what to switch to (6 December 2026)
+
+ML-KEM stays the recommended key exchange. These are the backups named by standards bodies in case structured
+lattices, the maths under ML-KEM, weaken further. Both cost much bigger keys and messages. The sizes below are in
+bytes, at the same security level (NIST category 3), as each source gives them; ML-KEM-768 is 1,184 (public key) and
+1,088 (ciphertext) (FIPS 203, Table 3: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf). Use either in hybrid
+mode with a classical method, as BSI recommends for all quantum-safe methods.
+
+- **11 Mar 2025: NIST chose HQC as its backup for ML-KEM.** HQC is "based on different math than ML-KEM"
+  (error-correcting codes, not lattices). NIST planned "a draft standard ... in about a year, with a finalized standard
+  expected in 2027". As of 6 Dec 2026 its standard is not yet published: NIST's project page says its standardisation
+  "is underway", and NIST's list of standards shows none for it. HQC-192: public key 4,522, ciphertext 9,042 (NIST IR
+  8545, March 2025, Table 7). BSI intends to recommend HQC once the standard is out. Sources (primary, read 6 Dec
+  2026): https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption,
+  https://csrc.nist.gov/projects/post-quantum-cryptography, https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf
+- **2026: FrodoKEM, the conservative lattice option.** It is a lattice scheme too, but on unstructured lattices, so
+  attacks that exploit ML-KEM's structure "might be defeated by the absence of structure" (ANSSI). It is standardised
+  in ISO/IEC 18033-2:2006/Amd 2:2026 (as its designers state; the ISO page wasn't readable here). Germany's BSI
+  (TR-02102-1, version 2026-01) considers FrodoKEM-976 and FrodoKEM-1344 "cryptographically suitable for the long-term
+  protection of confidential information". France's ANSSI (21 Dec 2023) calls it "a valid and conservative option in
+  high security applications where the resulting performance penalty (in particular in terms of bandwidth) is not
+  prohibitive". FrodoKEM-976: public key 15,632, ciphertext 15,792 (Internet-Draft draft-longa-cfrg-frodokem-04,
+  December 2026, Table 6). Sources (primary, read 6 Dec 2026): https://frodokem.org/,
+  https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf,
+  https://messervices.cyber.gouv.fr/documents-guides/follow_up_position_paper_on_post_quantum_cryptography.pdf,
+  https://datatracker.ietf.org/doc/draft-longa-cfrg-frodokem/
+
 ## What is not known (6 December 2026)
 
 - What the 2 December disclosures are, which algorithms or key sizes they affect, and when (if ever) details will be

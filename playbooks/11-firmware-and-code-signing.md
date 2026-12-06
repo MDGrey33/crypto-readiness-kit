@@ -30,7 +30,9 @@ acquisition".
 4. Rotate exposed or weak signing keys (playbook 07); re-sign the artefacts users still download; publish the new
    key fingerprints through a channel users already trust.
 5. For devices that can't be updated: isolate, monitor, and schedule replacement; add post-quantum signing to purchase
-   requirements.
+   requirements. When buying devices meant to last 10-15 years, choose ones that can change their algorithm later
+   through a firmware update (crypto-agility), not ones that lock a single algorithm into the hardware: the algorithm
+   you choose today may need replacing within the device's life.
 
 ## Verification
 
