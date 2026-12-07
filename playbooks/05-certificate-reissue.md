@@ -16,12 +16,19 @@
   ECDSA P-256 key, ideally one that is CNSA 1.0 compliant" (Chrome, 3 Dec 2026,
   https://blog.google/security/keeping-https-connections-safe-in-chrome/).
 - Moving to post-quantum or hybrid certificates where your platform supports them.
+- Moving off P-256 before any deadline, as an interim step (`reference/current-facts.md`, short version point 6).
 
 ## Before you start
 
 - Inventory of certificates: names, where each is installed (servers, load balancers, CDNs, appliances, mobile pins),
   issuing CA, key algorithm, expiry, renewal method (ACME or manual). Certificate Transparency search (for example
   crt.sh) finds certificates for your domains you didn't know about.
+- **The target until post-quantum certificates are available:** P-384 or RSA-3072 for your own certificate's key,
+  and no P-256 key anywhere in the chain above it (intermediates, cross-signs, root). For the CA certificates, Chrome
+  requires this from 15 Mar 2027; for your own key it is Chrome's strong advice, not yet a rule. Chrome's notice
+  recommends "P-384, or RSA with a modulus of at least 3072 bits", in line with CNSA 1.0 (dated sources in
+  `reference/current-facts.md`, "What to use in the meantime"). These are interim: plan the move to post-quantum
+  certificates too (playbook 01, step 5).
 - For a distrust of a CA key type, record the issuing CA's key algorithm and that of every CA above it, root
   included, not only your own key's.
   - **The authoritative answer is your CA or hosting provider.** Ask which intermediates and roots your certificates
@@ -39,10 +46,10 @@
     again.
     - The `depth=` lines in `chain.txt` are the path that was verified, from your certificate (`depth=0`) up to the
       root (the highest depth).
-    - `openssl storeutl -noout -text -certs chain.txt 2>/dev/null | grep -E 'Subject:|ASN1 OID'` lists the key of
-      each certificate the server sent (`2>/dev/null` only drops OpenSSL's notes about the non-certificate text in
-      the file). `prime256v1` is P-256 and `secp384r1` is P-384; an RSA certificate shows its `Subject:` line with no
-      `ASN1 OID` line under it.
+    - `openssl storeutl -noout -text -certs chain.txt 2>/dev/null | grep -E 'Subject:|Public-Key:|ASN1 OID'` lists
+      the key of each certificate the server sent, yours first (`2>/dev/null` only drops OpenSSL's notes about the
+      non-certificate text in the file). `prime256v1` is P-256 and `secp384r1` is P-384; an RSA certificate shows its
+      size on the `Public-Key:` line (for example `(3072 bit)`) and no `ASN1 OID` line.
     - A certificate in the `depth=` lines that the server didn't send (usually the root) has no key in this list.
       Look it up in your trust store or ask your CA.
 - Access to every place they are installed, and the order to replace them in.
@@ -53,8 +60,22 @@
 ## Steps
 
 1. **Generate new private keys** (never reuse the old key when the reissue is due to key exposure or algorithm
-   change). Use the algorithm your plan sets. Keep keys in the secrets store or HSM.
-2. Request the new certificates (ACME: force renewal; manual: CSR to the CA, or the CA's reissue function).
+   change). Use the algorithm your plan sets; until post-quantum certificates are available, that is P-384 or
+   RSA-3072 (see "Before you start"). Keep keys in the secrets store or HSM.
+   - By hand, one key file per certificate, readable only by you and never written over an existing file (`set -C`
+     makes the shell refuse to overwrite it; choose another name if it does):
+     `(umask 077; set -C; openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 > example.org.key)` (P-384)
+     or `(umask 077; set -C; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 > example.org.key)`
+     (RSA-3072).
+   - ACME clients choose the key for you, and their defaults may still be P-256: Certbot's default is ECDSA P-256
+     (`secp256r1`). Ask for P-384 with `--key-type ecdsa --elliptic-curve secp384r1`, or RSA-3072 with
+     `--key-type rsa --rsa-key-size 3072`; for an existing certificate add `--cert-name <name> --force-renewal`. For
+     other clients, check their key-type setting.
+   - A P-384 certificate needs clients that offer P-384: a TLS 1.2 client that doesn't can't connect to a server
+     that has only that certificate. If you must serve such clients, keep an RSA-3072 certificate for them.
+2. Request the new certificates (ACME: force renewal; manual: CSR to the CA, or the CA's reissue function). Ask the CA
+   which intermediate and root will sign them, and their keys: an RSA-3072 or P-384 certificate can still chain to a
+   P-256 intermediate.
 3. Install in the agreed order, behind load balancers first where possible; reload rather than restart when the server
    supports it.
 4. Update pins, trust stores and partner configurations that reference the certificate or CA.
@@ -65,6 +86,8 @@
 
 - `openssl s_client -connect host:443 -servername host </dev/null 2>/dev/null | openssl x509 -noout -serial -enddate -issuer`
   on every endpoint shows the new certificate.
+- Your own certificate's key is the one you chose: in the listing from "Before you start", the first certificate shows
+  `secp384r1`, or `Public-Key: (3072 bit)` or larger with no `ASN1 OID` line.
 - After a reissue for a CA key distrust: your CA or hosting provider confirms that no CA in the new certificate's
   chains uses the distrusted key type, and the first look in "Before you start" counts (`exit 0`, no verification
   error) with no distrusted key (for P-256, no `prime256v1`) on any CA certificate in it, the root included.

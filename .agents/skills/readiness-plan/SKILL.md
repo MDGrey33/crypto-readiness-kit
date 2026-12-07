@@ -16,7 +16,8 @@ situation says otherwise. Explain your reasons in their terms.
 1. **Key exchange protecting long-lived secrets.** TLS, VPN, SSH and messaging that carry data which must stay secret
    for years, and backups or archives whose keys are wrapped with RSA/ECC. Traffic recorded today can be decrypted
    later. Action: enable hybrid post-quantum key exchange (TLS `X25519MLKEM768`, OpenSSH `mlkem768x25519-sha256`,
-   vendor PQ options for VPNs) and TLS 1.3 everywhere; re-wrap archive keys. Playbooks 01 and 10.
+   vendor PQ options for VPNs) and TLS 1.3 everywhere; re-wrap archive keys. Where hybrid isn't available yet, prefer
+   P-384 over X25519 and P-256 for the classical exchange, as an interim step. Playbooks 01 and 10.
 2. **Anything that can't be updated in the field.** Firmware signing, hardware roots of trust and devices with a long
    life. These may need replacing, so plan procurement now (NSA, 2 Dec 2026). Playbook 11.
 3. **Signatures and identities that others rely on.** Code and release signing, SSO/token signing (JWT, SAML), your
@@ -24,7 +25,8 @@ situation says otherwise. Explain your reasons in their terms.
    Make sure you can rotate quickly in the meantime. Playbooks 07, 11.
 4. **Public TLS certificates.** Automate issuance and renewal (ACME) now. Lifetimes fall to 100 days in March 2027 and
    47 days in March 2029, and a mass reissue is only fast when it's automated. Post-quantum public certificates depend
-   on browsers and CAs; follow your CA's and CDN's plans. Playbook 05.
+   on browsers and CAs; follow your CA's and CDN's plans. Until then, P-384 or RSA-3072 keys with no P-256 key
+   anywhere in the chain: Chrome stops trusting P-256 CA keys on 15 Mar 2027. Playbook 05.
 5. **Crypto-agility gaps.** Hard-coded algorithms, pinned keys, libraries too old to offer post-quantum options, and
    protocols that negotiate only one algorithm. Upgrade libraries (for example OpenSSL 3.5 or later offers ML-KEM and
    ML-DSA) and move algorithm choices into configuration. Playbook 03.

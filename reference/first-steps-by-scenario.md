@@ -26,7 +26,10 @@ certificates matter later: forging them needs the attacker to break them at the 
     single hosts you can't fix yet.
   - **TLS.** TLS 1.3 with the hybrid group `X25519MLKEM768` offered, and a short TLS 1.2 fallback only where a client
     truly needs it. The hybrid post-quantum key exchange exists only in TLS 1.3, but TLS 1.3 alone can still settle on
-    a classical exchange: check which group each connection negotiated (playbook 01, discovery commands).
+    a classical exchange: check which group each connection negotiated (playbook 01, discovery commands). For
+    clients that can't do hybrid, enable P-384 (Mozilla recommends this where hybrid can't be deployed, TLS 1.2
+    included) and prefer it over X25519 and P-256, this kit's interim choice; the configuration is in playbook 01,
+    step 1.
   - **VPN.** WireGuard: set the optional pre-shared key on each peer pair. The protocol mixes it into the handshake
     as an extra symmetric layer "for, say, post-quantum resistance" (source: https://www.wireguard.com/protocol/, read
     4 Dec 2026). Share it over a channel that is already post-quantum (SSH with the key exchange above), never by
@@ -64,7 +67,9 @@ certificates matter later: forging them needs the attacker to break them at the 
 - **Do now:** TLS 1.3 with the hybrid group `X25519MLKEM768` offered; whether a server can offer it depends on its TLS
   library and its version (OpenSSL 3.5 or later prefers it by default; for others, see playbook 01's list): check the
   version and test as in `reference/discovery-commands.md` and playbook 01. Keep TLS 1.2 only as a
-  short fallback for named clients. Post-quantum certificates for the public web are still to come (see the dated plans in
+  short fallback for named clients. Certificates: P-384 or RSA-3072 keys, with no P-256 key anywhere in the chain
+  (Chrome stops trusting P-256 CA keys on 15 March 2027; Certbot still defaults to P-256, so set the key type:
+  playbook 05). Post-quantum certificates for the public web are still to come (see the dated plans in
   `reference/current-facts.md`); automated renewal is what prepares you for a fast reissue when they, or an advisory,
   arrive (playbook 05).
 - **Likely affected:** the TLS endpoint wherever it terminates (CDN, load balancer, reverse proxy, the server itself),

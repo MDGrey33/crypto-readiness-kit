@@ -21,7 +21,9 @@ So the priorities are, in this order unless their situation says otherwise:
 1. **Move what uses RSA and elliptic curves to post-quantum algorithms**, hybrid where possible. Start with key
    exchange (data recorded today can be decrypted later). Then plan anything that can't be updated in the field
    (firmware, hardware roots of trust: it may need replacing). Then signatures, code signing and certificates. The
-   `readiness-plan` skill has the full order.
+   `readiness-plan` skill has the full order. In the meantime (interim, not a destination): certificates on P-384 or
+   RSA-3072 with no P-256 key in the chain, and P-384 key exchange where hybrid isn't available
+   (`reference/current-facts.md`, short version point 6).
 2. **Crypto-agility**: be able to swap an algorithm, key or certificate quickly again, because confidence in any single
    family (including structured lattices) can change.
 3. **Be reachable and prepared**: providers know where to send action-needed notices; playbooks are ready; a news

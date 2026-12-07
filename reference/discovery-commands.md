@@ -19,6 +19,16 @@ openssl s_client -connect HOST:443 -servername HOST </dev/null 2>/dev/null | ope
 # Does it accept hybrid post-quantum key exchange? (needs OpenSSL 3.5 or newer locally)
 openssl s_client -connect HOST:443 -servername HOST -groups X25519MLKEM768 </dev/null 2>&1 | grep -E "Negotiated|Server Temp Key|Protocol"
 
+# Without hybrid: which group does a client offering X25519, P-256 and P-384 get? secp384r1 is P-384, the fallback
+# playbook 01 recommends; X25519 or prime256v1 means it gets that group instead.
+# It doesn't show that the server still accepts X25519 or P-256: repeat with -groups X25519, then -groups prime256v1
+# (a failed handshake means those clients can't connect). Add -tls1_2 to check TLS 1.2 clients too
+openssl s_client -connect HOST:443 -servername HOST -groups X25519:prime256v1:secp384r1 </dev/null 2>&1 | grep -E "Temp Key|Protocol"
+
+# Key of every certificate the server sends, yours first: secp384r1 is P-384, prime256v1 is P-256, RSA shows its size.
+# A first look only: the root is often not sent; playbook 05 ("Before you start") says what this does and doesn't show
+openssl s_client -connect HOST:443 -servername HOST -showcerts </dev/null 2>/dev/null | openssl storeutl -noout -text -certs /dev/stdin 2>/dev/null | grep -E 'Subject:|Public-Key:|ASN1 OID'
+
 # Full scan of protocols, ciphers and groups
 testssl.sh --protocols --server-defaults --fs HOST:443     # https://testssl.sh ; --fs reports key exchange groups (older versions may not know post-quantum ones; the openssl line above checks those)
 nmap --script ssl-enum-ciphers -p 443 HOST

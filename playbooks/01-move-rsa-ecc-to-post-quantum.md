@@ -27,6 +27,19 @@ said to "assume anything that uses RSA or Elliptic Curve cryptography".
    and CDNs (`X25519MLKEM768`; consider `SecP384r1MLKEM1024` / ML-KEM-1024 where long-lived secrecy matters and
    performance allows). Move remaining TLS 1.2 endpoints to 1.3. Then SSH (`mlkem768x25519-sha256`), VPN/IPsec (vendor PQ
    options, RFC 9370 style hybrid IKEv2), internal service-to-service TLS and database connections.
+   - **Where hybrid isn't available, prefer P-384** (`secp384r1`) over X25519 and P-256 for the classical exchange.
+     That is this kit's interim choice, in line with CNSA 1.0, which uses P-384 for key exchange. Mozilla recommends
+     enabling P-384 for key exchange where `X25519MLKEM768` can't be deployed, TLS 1.2 included, and Firefox will put
+     P-384 ahead of X25519 and P-256 (`reference/current-facts.md`, "What to use in the meantime"). Keep X25519 and
+     P-256 enabled last, for clients that offer nothing else.
+   - Listing `secp384r1` after the hybrid group is not enough: a TLS 1.3 server takes the key share the client sent,
+     for example X25519 or P-256, even when P-384 is on both lists. With OpenSSL 3.5 or later, put groups of equal
+     preference in tuples separated by `/`, so the server asks the client for a better key share when it supports
+     one, and turn on server preference for TLS 1.2:
+     `X25519MLKEM768:SecP384r1MLKEM1024/secp384r1/X25519:prime256v1`. In nginx built on OpenSSL 3.5 or later that is
+     `ssl_ecdh_curve X25519MLKEM768:SecP384r1MLKEM1024/secp384r1/X25519:prime256v1;` with
+     `ssl_prefer_server_ciphers on;`. Other servers and CDNs: check where they let you set the groups and their order.
+     A client that supports P-384 but sent another key share takes one extra round trip.
 2. **Make algorithm choices configuration**, not code, wherever you touch them (crypto-agility). Record each in the
    inventory.
 3. **Re-protect long-lived stored data** whose keys are wrapped or exchanged with RSA/ECC (playbook 10).
@@ -35,6 +48,8 @@ said to "assume anything that uses RSA or Elliptic Curve cryptography".
    ability to rotate classical keys quickly in the meantime (playbook 07, 11).
 5. **Public TLS certificates**: post-quantum WebPKI certificates depend on browsers and CAs (for example Merkle Tree
    Certificates, piloted in 2026). Follow your CA's and CDN's dates, and make issuance fully automated now (playbook 05).
+   Until then, use P-384 or RSA-3072 keys, with no P-256 key in the chain (playbook 05, "Before you start"). A P-384
+   certificate needs clients that offer P-384; keep an RSA-3072 certificate for TLS 1.2 clients that don't.
 6. **Vendors**: ask each for its post-quantum plan and date (provider register). Put post-quantum requirements into
    purchases and renewals (NSA: specify CNSA 2.0 in acquisitions, for US national security systems).
 7. **What can't move**: isolate it, monitor it, set a replacement date.
@@ -44,6 +59,12 @@ said to "assume anything that uses RSA or Elliptic Curve cryptography".
 - TLS: `openssl s_client -connect host:443 -groups X25519MLKEM768` (OpenSSL 3.5+) connects; or `testssl.sh` shows the
   hybrid group; browsers' developer tools (Security tab) show the key exchange; your CDN's analytics show the share of
   post-quantum connections.
+- TLS without hybrid: `openssl s_client -connect host:443 -servername host -groups X25519:prime256v1:secp384r1 </dev/null 2>&1 | grep "Temp Key"`
+  offers the three classical groups and no hybrid. `secp384r1` means such a client gets P-384, the fallback this kit
+  recommends; `X25519` or `prime256v1` means it gets that group instead. It doesn't show that the server still accepts
+  X25519 or P-256: to check that older clients still connect, run the same command with `-groups X25519`, then with
+  `-groups prime256v1`; a failed handshake means those clients can't. Add `-tls1_2` to check TLS 1.2 clients too: the
+  group a server picks can differ between TLS 1.3 and 1.2.
 - SSH: `ssh -vv host 2>&1 | grep "kex: algorithm"` shows `mlkem768x25519-sha256` (or `sntrup761x25519-sha512`).
 - Classical-only clients that must keep working still connect (test with one).
 - Inventory rows updated: algorithm, date changed, verified by whom.

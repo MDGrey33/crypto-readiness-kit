@@ -1,9 +1,9 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 6 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 7 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
-## The short version (4 December 2026, point 5 added 5 December)
+## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December)
 
 1. **Two separate things happened in one week.** On 30 November Anthropic published a *theoretical* quantum attack on
    the structured lattices behind the new post-quantum standards (ML-KEM, ML-DSA). Experts say it is nowhere near
@@ -24,6 +24,14 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
    before then. Mozilla wrote that it understands there has been "a substantial advance in classical cryptanalysis" of
    at least one widely deployed public-key system. Certificate authorities are moving to larger keys, and NIST will
    bring its deprecation dates forward. If you run websites, check your certificate chains now (playbook 05).
+6. **What to use until post-quantum is available (7 December 2026).** For server certificates, P-384 or RSA-3072, with
+   no P-256 key anywhere in the chain: for the CA certificates above yours (intermediates, cross-signs, root) Chrome
+   requires it from 15 March 2027; for your own certificate's key it is Chrome's strong advice, not yet a rule. For key
+   exchange, hybrid post-quantum first (`X25519MLKEM768`, or `SecP384r1MLKEM1024` where both ends support it), and P-384
+   where hybrid isn't available. These are interim steps, not destinations: NIST deprecates RSA and elliptic curves at
+   every size after 2030, and the goal stays post-quantum (point 2). No public break of P-256 has been shown, and the
+   agencies have not said which algorithms the 2 December disclosures affect (see "What is not known"). Facts behind
+   each step: "What to use in the meantime" below.
 
 ## Facts
 
@@ -68,6 +76,12 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   and isolate and monitor what cannot be fixed yet. PDF:
   https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; reporting:
   https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration/
+  As quoted by the cryptographer Filippo Valsorda (https://words.filippo.io/nsa-advisory/, 2 Dec 2026, read 7 Dec
+  2026; the PDF still refused this kit's author on 7 Dec 2026, so these lines are not read at source either): the
+  inventory should flag "algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384
+  or P-521 for ECDH or ECDSA, EdDSA ...)"; "Verify the use of RSA 3K or P-384 as the base size for roots when updating
+  infrastructure" (its footnote: "2K may be required for legacy support in certain instances"); and "If needing a
+  hybrid key exchange, configure according to IETF RFC 10024 specifications."
 - **2 Dec 2026: joint statement by ONCD, NSA and CISA.** "Recently, American SI companies have disclosed discoveries
   that impact the security of some cryptography currently in use. Our current assessment ... is that recent SI
   advances do not present an immediate and widespread threat to that cryptography", and industry and government must
@@ -171,6 +185,46 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   email. Don't rely on a CA's email to tell you a certificate is about to expire; monitor it yourself. Source:
   https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended.html
 
+### What to use in the meantime: certificates and key exchange (7 December 2026)
+
+These are interim choices while post-quantum certificates and key exchange arrive everywhere. NIST IR 8547 (above)
+deprecates the classical ones (P-384, RSA-3072, X25519 and P-256 alike) after 2030; a hybrid keeps its post-quantum
+half.
+
+- **4 Dec 2026: Chrome Root Program, "Chrome will soon block certificate chains that include P-256 CA keys"** (its
+  notice on the CCADB public list, after Chrome's 3 Dec post). From 00:00 UTC on 15 Mar 2027, Chrome plans to block
+  TLS server certificates that chain to a root in the Chrome Root Store when "any CA certificate in the chain has an
+  ECDSA P-256 (secp256r1) key". "This covers roots and subordinate CAs (including cross-certificates)", and it
+  "applies to all certificates, regardless of when they were issued or when they expire". "Chrome expects to enforce
+  this change in version 164 and higher." "Subscriber keys are not affected at this time": a leaf certificate with a
+  P-256 key keeps working if no CA certificate in its chain uses P-256, though Chrome's 3 Dec post strongly encourages
+  moving server keys off P-256. For the replacement: "Aligned with CNSA 1.0, we recommend P-384, or RSA with a modulus
+  of at least 3072 bits." As of 2 Dec 2026 about 330 subordinate CA certificates and 3 roots trusted by Chrome had
+  P-256 keys, covering about 25% of unexpired TLS certificates Chrome trusts; more than 99% of those were due to
+  expire before 15 Mar 2027. Source (primary, read 7 Dec 2026):
+  https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o
+- **CNSA 1.0 sizes** (the suite Chrome's notice points to): "ECDSA and ECDH are used with the NIST P-384 curve" and
+  "RSA and DH are used with a 3072-bit or 4096-bit modulus" (RFC 9151, April 2022, written by the NSA). Source
+  (primary, read 7 Dec 2026): https://www.rfc-editor.org/rfc/rfc9151.html
+- **3 Dec 2026: Mozilla on key exchange without hybrid.** "Where support for X25519MLKEM768 cannot be deployed, we
+  recommend enabling the use of P-384 for key exchange in TLS. This is supported even by servers limited to TLS 1.2
+  and may offer better protection in the interim." It also says that "the majority of intermediate and root
+  certificates already use stronger algorithms like P-384 and RSA-4096". Source (primary, read 7 Dec 2026):
+  https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+- **Aug 2026: RFC 10024, hybrid key agreement for TLS 1.3.** It defines `X25519MLKEM768` (marked recommended),
+  `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`. In `X25519MLKEM768` the classical half is X25519, a 256-bit curve, so
+  if 256-bit curves are weakened more of its protection rests on ML-KEM-768; it is still the most widely supported
+  hybrid. `SecP384r1MLKEM1024` pairs P-384 with ML-KEM-1024 where both ends offer it. Source (primary, read 7 Dec
+  2026): https://www.rfc-editor.org/rfc/rfc10024.html
+- **3 Dec 2026: Let's Encrypt, sizes in practice.** Its ECDSA roots and intermediates use 384-bit keys; its "RSA roots
+  use 4096 bit keys and our RSA intermediates use 2048 bit keys", which it "may change ... to larger key sizes, either
+  3072 or 4096 bits". It recommends ACME clients default to 384-bit ECDSA or 3072-bit RSA certificates. Source
+  (primary, read 7 Dec 2026): https://letsencrypt.org/2026/12/03/crypto-algorithms.html
+- **Certbot's defaults** (documentation for Certbot 5.10.0, read 7 Dec 2026): since version 2.0.0 it defaults to ECDSA
+  `secp256r1` (P-256) keys for new certificates, and to 2048-bit keys for RSA. Ask for P-384 with
+  `--key-type ecdsa --elliptic-curve secp384r1`, or RSA-3072 with `--key-type rsa --rsa-key-size 3072` (playbook 05).
+  Source (primary): https://eff-certbot.readthedocs.io/en/stable/using.html
+
 ### If ML-KEM weakens: what to switch to (6 December 2026)
 
 ML-KEM stays the recommended key exchange. These are the backups named by standards bodies in case structured
@@ -198,7 +252,7 @@ mode with a classical method, as BSI recommends for all quantum-safe methods.
   https://messervices.cyber.gouv.fr/documents-guides/follow_up_position_paper_on_post_quantum_cryptography.pdf,
   https://datatracker.ietf.org/doc/draft-longa-cfrg-frodokem/
 
-## What is not known (6 December 2026)
+## What is not known (7 December 2026)
 
 - What the 2 December disclosures are, which algorithms or key sizes they affect, and when (if ever) details will be
   published. The NSA texts do not name RSA or elliptic curves; Cloudflare's CEO did. Mozilla says only "at least one
