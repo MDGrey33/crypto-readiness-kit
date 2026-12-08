@@ -1,6 +1,6 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 7 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 8 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
 ## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December)
@@ -119,6 +119,18 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   cryptography. If AI models make further major advances against classical cryptography, earlier timelines would have
   to be "deutlich verkürzt" (shortened considerably). Source (primary, read 5 Dec 2026):
   https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html
+- **4 Dec 2026: France's ANSSI.** On present knowledge, the recent results "n’auraient pas d’implication pratique
+  immédiate" (would have no immediate practical implication), but they are a reason to continue the post-quantum
+  migration, with hybrids of proven and standardised post-quantum mechanisms and with crypto-agility. ANSSI thinks it
+  likely that some mechanisms will be weakened, by a capable quantum computer, by advances from AI models, by academic
+  research, "voire une alliance des trois" (or a combination of the three). It says the news reinforces its
+  recommendations: prioritise the post-quantum and hybrid transition, with all sensitive systems migrated "d’ici fin
+  2030" (by the end of 2030) and no system or product without post-quantum cryptography deployed after that date; its
+  product qualification will require the quantum threat to be addressed from 2027 for the most critical products and
+  "à compter de 2028" (from 2028) for the others; the highest-security parameter sets; standards resting on varied
+  hard problems; hybrids; crypto-agile systems. On the lattice papers it "partage largement" (largely shares) CIRG's
+  technical conclusions: the attack is theoretical and needs more than 2^1000 quantum operations. Source (primary,
+  read 8 Dec 2026): https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/
 - **3 Dec 2026: Mozilla.** "The nature of the discoveries has not been disclosed to Mozilla, but we understand there
   has been a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem."
   Firefox will keep preferring hybrid post-quantum key exchange (X25519MLKEM768) and will put the stronger P-384 curve
@@ -252,7 +264,7 @@ mode with a classical method, as BSI recommends for all quantum-safe methods.
   https://messervices.cyber.gouv.fr/documents-guides/follow_up_position_paper_on_post_quantum_cryptography.pdf,
   https://datatracker.ietf.org/doc/draft-longa-cfrg-frodokem/
 
-## What is not known (7 December 2026)
+## What is not known (8 December 2026)
 
 - What the 2 December disclosures are, which algorithms or key sizes they affect, and when (if ever) details will be
   published. The NSA texts do not name RSA or elliptic curves; Cloudflare's CEO did. Mozilla says only "at least one
@@ -262,5 +274,12 @@ mode with a classical method, as BSI recommends for all quantum-safe methods.
   "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we
   thought; RSA and P-384 might be fine as an interim solution" (https://words.filippo.io/nsa-advisory/, 2 Dec 2026,
   read 5 Dec 2026). That is one expert's reading, not a statement by an agency or a vendor.
+- **Unconfirmed report, 7 Dec 2026: the New York Times** ("A.I. May Threaten Vital Tool for Digital Security, N.S.A.
+  Fears", Dustin Volz and Charlie Savage) says, "according to people with knowledge of the matter", that the weakness
+  is in "elliptic curve cryptography", and that "Anthropic first discovered the weakness in October, and OpenAI largely
+  replicated it sometime in November". Asked for comment, the companies' representatives "did not address the
+  discovery at issue" and pointed to their 5 Dec joint statement. The article is behind a paywall after its opening
+  paragraphs; in those, no agency confirms the report and no curve or key size is named. Treat it as a lead, not a
+  fact. Source (read 8 Dec 2026): https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
 - Whether the NSA advisory PDF says more than its press coverage (not read at source here).
 - How quickly the lattice attack will be improved. CIRG expects improvements.
