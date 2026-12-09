@@ -4,11 +4,11 @@
 
 - A CA announces revocation of certificates (mis-issuance, validation error, incident), often within 24 hours or 5
   days under the CA/Browser Forum rules.
-- A CA revokes its own intermediates. Example: Google Trust Services "will revoke all P-256 intermediates within the
-  next 90 days" (page updated 5 Dec 2026, no date given,
+- A CA revokes its own intermediates. Example: Google Trust Services "will revoke all P-256 intermediates on or
+  before March 15, 2027" (page updated 7 Dec 2026,
   https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults). Check whether any
-  of your certificates chain to one of them (see "Before you start"), ask the CA for the date, and plan the reissue
-  before it.
+  of your certificates chain to one of them (see "Before you start"). That date is the latest it gives, so ask the CA
+  when yours will be revoked, and plan the reissue before it.
 - Your private key may be exposed, or its algorithm or size is no longer accepted.
 - A CA is distrusted by browsers or operating systems, or you move CA.
 - A browser stops trusting a type of CA key. Chrome stops trusting CA keys that use ECDSA P-256 from 15 Mar 2027:

@@ -1,6 +1,6 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 8 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 9 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
 ## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December)
@@ -69,15 +69,15 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   and hardware roots of trust; put CNSA 2.0 into acquisitions; plan hardware replacement where needed; ensure crypto-agility; and track
   quantum-vulnerable systems. Source (primary, read 4 Dec 2026):
   https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
-- **2 Dec 2026: NSA advisory "Immediate Actions to Push Toward Post-Quantum"** (PP-26-4956). Its PDF refused this
-  kit's author (HTTP 403), so the following is as reported, not read at source. Its priority actions are: inventory
+- **2 Dec 2026: NSA advisory "Immediate Actions to Push Toward Post-Quantum"** (PP-26-4956). The following is as
+  reported, not read at source. Its priority actions are: inventory
   (TLS, IPsec, SSH, PKI, code signing), move TLS servers to TLS 1.3 with post-quantum or hybrid key exchange, stand
   up post-quantum certificate authorities, replace certificates and code-signing keys, update software and firmware,
   and isolate and monitor what cannot be fixed yet. PDF:
   https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; reporting:
   https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration/
   As quoted by the cryptographer Filippo Valsorda (https://words.filippo.io/nsa-advisory/, 2 Dec 2026, read 7 Dec
-  2026; the PDF still refused this kit's author on 7 Dec 2026, so these lines are not read at source either): the
+  2026; these lines are as he quotes them, not checked against the PDF): the
   inventory should flag "algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384
   or P-521 for ECDH or ECDSA, EdDSA ...)"; "Verify the use of RSA 3K or P-384 as the base size for roots when updating
   infrastructure" (its footnote: "2K may be required for legacy support in certain instances"); and "If needing a
@@ -91,7 +91,7 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   big deal." Asked which systems are affected: "Assume anything that uses RSA or Elliptic Curve cryptography." Asked
   whether this was the lattice papers: "Two completely separate things." Later: "We're not doomed, the researchers
   have been responsible and we have time before any potential techniques are released", and he advised following the
-  NSA guidance. X itself was not readable by this kit's author; the post texts and links are from
+  NSA guidance. The post texts and links are as collected by Techmeme, not read on X itself:
   https://www.techmeme.com/261203/p7 (e.g. https://x.com/eastdakota/status/2128333858798186982).
 - **1 Dec 2026: age v1.4.0, "post-quantum by default".** `age-keygen` makes post-quantum keys; age warns on the old
   X25519 keys, and files encrypted to them "could become retroactively decryptable in the future". Post-quantum keys
@@ -166,11 +166,12 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   February 2027. Its ECDSA roots and intermediates use 384-bit keys. It recommends that ACME clients requesting ECDSA
   certificates default to 384-bit keys, and those requesting RSA certificates default to 3072-bit keys. Source
   (primary, read 5 Dec 2026): https://letsencrypt.org/2026/12/03/crypto-algorithms.html
-- **Dec 2026 (page updated 5 Dec 2026): Google Trust Services** "will temporarily stop ECDSA issuance until new ECDSA
-  intermediates using NIST P-384 or higher keys are deployed", and "will revoke all P-256 intermediates within the next
-  90 days" (no date given; this sentence was added on 5 Dec). Its ECDSA roots use P-384 keys and its current ECDSA
-  issuing intermediates P-256. It plans a Merkle Tree Certificate test endpoint in January 2027. Source (primary, read
-  6 Dec 2026):
+- **Dec 2026 (page updated 7 Dec 2026): Google Trust Services** "may temporarily stop ECDSA issuance prior to
+  deploying new ECDSA intermediates using NIST P-384 or higher keys", and "will revoke all P-256 intermediates on or
+  before March 15, 2027", the day Chrome stops trusting P-256 CA keys. Until that update the page said it "will"
+  stop ECDSA issuance and would revoke them "within the next 90 days", with no date. Its ECDSA roots use P-384 keys
+  and its current ECDSA issuing intermediates P-256. It plans a Merkle Tree Certificate test endpoint in January 2027.
+  Source (primary, read 9 Dec 2026):
   https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults
 
 - **27 Oct 2026: NIST IR 8547 (final), "Transition to Post-Quantum Cryptography Standards".** RSA, ECDSA, EdDSA,
@@ -184,7 +185,7 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   "prioritize implementation of Commercial National Security Algorithm Suite 2.0" and to put it into acquisitions.
   Source (primary, read 4 Dec 2026): https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
   CNSA 2.0 specifies the highest parameter sets (ML-KEM-1024, ML-DSA-87). That is from NSA's 2022 algorithm list, not
-  re-read for this page (its host refused this kit's author):
+  re-read for this page:
   https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF
 - **March 2025 (republished Aug 2026): UK NCSC migration timelines.** By 2028, discovery, assessment and a migration plan, and
   telling suppliers what you need. 2028–2031, the high-priority migrations. 2031–2035, complete the migration. Source:
@@ -254,7 +255,7 @@ mode with a classical method, as BSI recommends for all quantum-safe methods.
   https://csrc.nist.gov/projects/post-quantum-cryptography, https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf
 - **2026: FrodoKEM, the conservative lattice option.** It is a lattice scheme too, but on unstructured lattices, so
   attacks that exploit ML-KEM's structure "might be defeated by the absence of structure" (ANSSI). It is standardised
-  in ISO/IEC 18033-2:2006/Amd 2:2026 (as its designers state; the ISO page wasn't readable here). Germany's BSI
+  in ISO/IEC 18033-2:2006/Amd 2:2026 (as its designers state; not checked against the ISO text). Germany's BSI
   (TR-02102-1, version 2026-01) considers FrodoKEM-976 and FrodoKEM-1344 "cryptographically suitable for the long-term
   protection of confidential information". France's ANSSI (21 Dec 2023) calls it "a valid and conservative option in
   high security applications where the resulting performance penalty (in particular in terms of bandwidth) is not
@@ -281,5 +282,5 @@ mode with a classical method, as BSI recommends for all quantum-safe methods.
   discovery at issue" and pointed to their 5 Dec joint statement. The article is behind a paywall after its opening
   paragraphs; in those, no agency confirms the report and no curve or key size is named. Treat it as a lead, not a
   fact. Source (read 8 Dec 2026): https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
-- Whether the NSA advisory PDF says more than its press coverage (not read at source here).
+- Whether the NSA advisory PDF says more than its press coverage (not read at source for this page).
 - How quickly the lattice attack will be improved. CIRG expects improvements.
