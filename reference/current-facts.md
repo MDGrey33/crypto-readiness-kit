@@ -1,6 +1,6 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 9 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 11 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
 ## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December)
@@ -173,6 +173,9 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   and its current ECDSA issuing intermediates P-256. It plans a Merkle Tree Certificate test endpoint in January 2027.
   Source (primary, read 9 Dec 2026):
   https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults
+- **10 Dec 2026: Android and P-256 CA keys.** Google says Android is working to follow similar timelines to Chrome's
+  15 March 2027 P-256 CA-key distrust, but gives no Android date. Source:
+  https://blog.google/security/post-quantum-security-on-android/
 
 - **27 Oct 2026: NIST IR 8547 (final), "Transition to Post-Quantum Cryptography Standards".** RSA, ECDSA, EdDSA,
   finite-field and elliptic-curve Diffie-Hellman and RSA key establishment, at every approved strength (so P-256,
@@ -282,5 +285,11 @@ mode with a classical method, as BSI recommends for all quantum-safe methods.
   discovery at issue" and pointed to their 5 Dec joint statement. The article is behind a paywall after its opening
   paragraphs; in those, no agency confirms the report and no curve or key size is named. Treat it as a lead, not a
   fact. Source (read 8 Dec 2026): https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
+- **Unconfirmed report, 9 Dec 2026: the New York Times** reports that Anthropic researchers estimated that cracking
+  elliptic-curve cryptography would cost hundreds of millions to billions of dollars, citing five anonymous people
+  familiar with the meeting. It also reports that OpenAI researchers said they found similar weaknesses, and that
+  the labs warned a well-resourced foreign adversary, especially China, was likely close behind. These are reported
+  claims, not independently confirmed findings. Source:
+  https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html
 - Whether the NSA advisory PDF says more than its press coverage (not read at source for this page).
 - How quickly the lattice attack will be improved. CIRG expects improvements.
