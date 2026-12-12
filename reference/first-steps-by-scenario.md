@@ -1,4 +1,4 @@
-# First steps by scenario (checked 4 December 2026)
+# First steps by scenario (checked 4 December 2026; certificate dates updated 12 December)
 
 Plain next steps for four common setups: what to do now, what is likely affected, and which attacks are realistic. The
 scenarios and several of the steps come from the Hacker News thread "Ask HN: Let's talk immediate, easy-to-understand
@@ -68,8 +68,9 @@ certificates matter later: forging them needs the attacker to break them at the 
   library and its version (OpenSSL 3.5 or later prefers it by default; for others, see playbook 01's list): check the
   version and test as in `reference/discovery-commands.md` and playbook 01. Keep TLS 1.2 only as a
   short fallback for named clients. Certificates: P-384 or RSA-3072 keys, with no P-256 key anywhere in the chain
-  (Chrome stops trusting P-256 CA keys on 15 March 2027; Certbot still defaults to P-256, so set the key type:
-  playbook 05). Post-quantum certificates for the public web are still to come (see the dated plans in
+  (Windows plans to remove trust in P-256 roots in the Microsoft Trusted Root Program on 23 February 2027; Chrome's
+  15 March 2027 P-256 CA-key change covers chains to its Root Store, not locally trusted private PKIs. Certbot still
+  defaults to P-256, so set the key type: playbook 05). Post-quantum certificates for the public web are still to come (see the dated plans in
   `reference/current-facts.md`); automated renewal is what prepares you for a fast reissue when they, or an advisory,
   arrive (playbook 05).
 - **Likely affected:** the TLS endpoint wherever it terminates (CDN, load balancer, reverse proxy, the server itself),

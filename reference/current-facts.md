@@ -1,9 +1,9 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 11 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 12 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
-## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December)
+## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December; points 5 and 6 updated 12 December)
 
 1. **Two separate things happened in one week.** On 30 November Anthropic published a *theoretical* quantum attack on
    the structured lattices behind the new post-quantum standards (ML-KEM, ML-DSA). Experts say it is nowhere near
@@ -19,14 +19,18 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
 4. **No one has published a practical break of RSA or elliptic curves** as of this date, and US agencies say there is no "immediate and
    widespread threat". The details behind the 2 December guidance are not public. Prepare now, so that an advisory
    saying "do X now" finds you with an inventory and a plan.
-5. **On 3 December browsers and certificate authorities started acting.** Chrome will stop trusting certificate
-   authorities whose keys use the P-256 curve from 15 March 2027, so certificates that chain to one need replacing
-   before then. Mozilla wrote that it understands there has been "a substantial advance in classical cryptanalysis" of
+5. **On 3 December browsers and certificate authorities started acting.** Windows plans to remove trust in P-256 root
+   certificates in the Microsoft Trusted Root Program on 23 February 2027. Edge, Chrome and Apple have announced
+   further P-256 CA restrictions by or on 15 March 2027, with different scopes: Chrome's applies to chains leading to
+   its Root Store, not locally trusted private PKIs; Apple's block covers CA certificates currently in its Root Program
+   for every trust purpose. Check affected chains with your CA and replace them before the applicable deadline.
+   Mozilla wrote that it understands there has been "a substantial advance in classical cryptanalysis" of
    at least one widely deployed public-key system. Certificate authorities are moving to larger keys, and NIST will
    bring its deprecation dates forward. If you run websites, check your certificate chains now (playbook 05).
 6. **What to use until post-quantum is available (7 December 2026).** For server certificates, P-384 or RSA-3072, with
-   no P-256 key anywhere in the chain: for the CA certificates above yours (intermediates, cross-signs, root) Chrome
-   requires it from 15 March 2027; for your own certificate's key it is Chrome's strong advice, not yet a rule. For key
+   no P-256 key anywhere in the chain: for the CA certificates above yours (intermediates, cross-signs, root), the
+   announced restrictions differ by trust program and start with Windows on 23 February 2027 (point 5); for your own
+   certificate's key it is Chrome's strong advice, not yet a rule. For key
    exchange, hybrid post-quantum first (`X25519MLKEM768`, or `SecP384r1MLKEM1024` where both ends support it), and P-384
    where hybrid isn't available. These are interim steps, not destinations: NIST deprecates RSA and elliptic curves at
    every size after 2030, and the goal stays post-quantum (point 2). No public break of P-256 has been shown, and the
@@ -152,11 +156,13 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
 
 ### Standards and deadlines
 
-- **3 Dec 2026: Chrome will stop trusting CA keys that use ECDSA P-256 from 15 Mar 2027.** "Websites whose
+- **3 Dec 2026: Chrome plans to stop trusting ECDSA P-256 CA keys in chains to its Root Store from 15 Mar 2027.** "Websites whose
   certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome. The new
   certificate must be issued by a CA that does not use an ECDSA P-256 key, ideally one that is CNSA 1.0 compliant."
   After that date Chrome shows a full-page warning on such sites. Chrome also "strongly encourage[s]" sites to move
-  their own keys off P-256 and to adopt hybrid key agreement (X25519MLKEM768). Source (primary, read 5 Dec 2026):
+  their own keys off P-256 and to adopt hybrid key agreement (X25519MLKEM768). Its 11 Dec update clarifies that this
+  affects only chains to roots in the Chrome Root Store, not P-256 CAs in locally trusted private PKIs. Source
+  (primary, update read 12 Dec 2026):
   https://blog.google/security/keeping-https-connections-safe-in-chrome/
 - **3 Dec 2026: NIST statement.** NIST "remains confident in the security of our post-quantum cryptography
   standards", says organisations "should aggressively accelerate their planned transition to post quantum
@@ -168,7 +174,7 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   (primary, read 5 Dec 2026): https://letsencrypt.org/2026/12/03/crypto-algorithms.html
 - **Dec 2026 (page updated 7 Dec 2026): Google Trust Services** "may temporarily stop ECDSA issuance prior to
   deploying new ECDSA intermediates using NIST P-384 or higher keys", and "will revoke all P-256 intermediates on or
-  before March 15, 2027", the day Chrome stops trusting P-256 CA keys. Until that update the page said it "will"
+  before March 15, 2027", the day Chrome plans to stop trusting P-256 CA keys in chains to its Root Store. Until that update the page said it "will"
   stop ECDSA issuance and would revoke them "within the next 90 days", with no date. Its ECDSA roots use P-384 keys
   and its current ECDSA issuing intermediates P-256. It plans a Merkle Tree Certificate test endpoint in January 2027.
   Source (primary, read 9 Dec 2026):
@@ -176,6 +182,18 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
 - **10 Dec 2026: Android and P-256 CA keys.** Google says Android is working to follow similar timelines to Chrome's
   15 March 2027 P-256 CA-key distrust, but gives no Android date. Source:
   https://blog.google/security/post-quantum-security-on-android/
+- **4 Dec 2026: Microsoft Trusted Root Program and Edge.** Microsoft plans to remove trust in ECDSA P-256 root
+  certificates in its Trusted Root Program on Windows on 23 February 2027 and Edge on 15 March 2027; other product
+  plans are being evaluated. Edge says it will stop trusting site certificates chaining to a CA with a P-256 key by
+  15 March 2027. Sources: https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md and
+  https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
+- **10 Dec 2026: Apple Root Program Policy 2.1.** CA owners must not sign P-256 subordinate CA certificates,
+  including cross-certificates; from 15 January 2027 they must not use a P-256 key to sign subscriber certificates or
+  precertificates. On 15 March 2027 Apple will block P-256 CA certificates currently in the Apple Root Program for every
+  trust purpose. Source: https://github.com/apple/apple-root-program/pull/3/files
+- **11 Dec 2026: Cloudflare's managed certificates.** Cloudflare plans to reissue its managed visitor-to-Cloudflare
+  certificates on P-384 chains and keys by 15 January 2027. Customers who upload their own certificates may need to
+  replace them by 23 February 2027. Source: https://blog.cloudflare.com/pq-your-domain/
 
 - **27 Oct 2026: NIST IR 8547 (final), "Transition to Post-Quantum Cryptography Standards".** RSA, ECDSA, EdDSA,
   finite-field and elliptic-curve Diffie-Hellman and RSA key establishment, at every approved strength (so P-256,
@@ -213,7 +231,7 @@ half.
   ECDSA P-256 (secp256r1) key". "This covers roots and subordinate CAs (including cross-certificates)", and it
   "applies to all certificates, regardless of when they were issued or when they expire". "Chrome expects to enforce
   this change in version 164 and higher." "Subscriber keys are not affected at this time": a leaf certificate with a
-  P-256 key keeps working if no CA certificate in its chain uses P-256, though Chrome's 3 Dec post strongly encourages
+  P-256 key keeps working under this Chrome change if no CA certificate in its chain uses P-256, though Chrome's 3 Dec post strongly encourages
   moving server keys off P-256. For the replacement: "Aligned with CNSA 1.0, we recommend P-384, or RSA with a modulus
   of at least 3072 bits." As of 2 Dec 2026 about 330 subordinate CA certificates and 3 roots trusted by Chrome had
   P-256 keys, covering about 25% of unexpired TLS certificates Chrome trusts; more than 99% of those were due to
