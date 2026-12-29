@@ -7,6 +7,14 @@
 - Your plan calls for a library new enough to offer ML-KEM/ML-DSA (for example OpenSSL 3.5, released 8 April 2025,
   long-term support to April 2030).
 - An advisory weakens ML-KEM itself, or its structured lattices, and a standards body names a backup.
+- OpenSSH's next release after 10.7 (28 Dec 2026) is announced to disable by default finite-field Diffie-Hellman
+  (`diffie-hellman-*`) in the client and elliptic-curve Diffie-Hellman for prime fields under 384 bits in the server
+  (`reference/current-facts.md`). It is a plan, one change on each side. If it ships as announced, an upgraded client
+  on its defaults stops offering finite-field Diffie-Hellman, so SSH servers that offer only finite-field
+  Diffie-Hellman can't agree on a key exchange with it; and an upgraded server on its defaults stops accepting
+  elliptic-curve Diffie-Hellman under 384 bits, so SSH clients that offer only elliptic-curve Diffie-Hellman under 384
+  bits (no post-quantum or larger-curve option) can't connect to it. Find both kinds of peer before you upgrade
+  (step 2).
 
 ## Before you start
 
@@ -25,7 +33,10 @@
 
 1. Upgrade in test; run the application's tests and a connection test against each kind of peer.
 2. Where an algorithm must be disabled: first log which peers still negotiate it (server logs, TLS/SSH audit), contact
-   them, then disable it.
+   them, then disable it. For SSH servers, OpenSSH 10.7's `ssh-keyscan -O json <host>` prints one JSON object per
+   connection, with the key exchanges the server offers (`kex_algs`) and what was negotiated; OpenSSH meant it as
+   input for Cryptography Bill of Materials (CBOM) tooling. It shows the server side only; SSH clients are found from
+   your servers' logs and your client inventory.
 3. Roll out by ring: canary host, a small share, then all. Rebuild container images and redeploy; don't patch running
    containers.
 4. Update appliances and managed services through their vendors; record the vendor's fixed version and date.

@@ -16,7 +16,8 @@ said to "assume anything that uses RSA or Elliptic Curve cryptography".
 - Inventory done for the systems in scope; each quantum-vulnerable item has an owner.
 - Know your software versions: post-quantum key exchange needs, for example, OpenSSL 3.5+ (offers ML-KEM and prefers
   `X25519MLKEM768` by default), OpenSSH 9.9+ (`mlkem768x25519-sha256`, default from 10.0), current browsers, current
-  Go/Java/.NET runtimes, or your vendor's PQ release.
+  Go/Java/.NET runtimes, or your vendor's PQ release. SSH host and user keys with hybrid post-quantum signatures need
+  OpenSSH 10.6+ (`ssh-mldsa44-ed25519`) or 10.7+ (`ssh-mldsa87-p384`) on both ends.
 - A test environment, or a canary host, and a way to see which algorithm each connection negotiated.
 - Clients you don't control (old devices, partners): know them, because a server that only offers post-quantum options would
   lock them out. Hybrids keep classical clients working.
@@ -27,6 +28,10 @@ said to "assume anything that uses RSA or Elliptic Curve cryptography".
    and CDNs (`X25519MLKEM768`; consider `SecP384r1MLKEM1024` / ML-KEM-1024 where long-lived secrecy matters and
    performance allows). Move remaining TLS 1.2 endpoints to 1.3. Then SSH (`mlkem768x25519-sha256`), VPN/IPsec (vendor PQ
    options, RFC 9370 style hybrid IKEv2), internal service-to-service TLS and database connections.
+   - SSH's host and user keys are signatures, so they belong with step 4, but SSH already has hybrid post-quantum key
+     types for them: `ssh-mldsa44-ed25519` (OpenSSH 10.6+) and `ssh-mldsa87-p384` (10.7+). OpenSSH 10.7 puts both
+     first in its default signature preference, and makes ECDSA P-384 the default type for new keys, in line with its
+     stated preference for interim classical algorithms with more security margin (`reference/current-facts.md`).
    - **Where hybrid isn't available, prefer P-384** (`secp384r1`) over X25519 and P-256 for the classical exchange.
      That is this kit's interim choice, in line with CNSA 1.0, which uses P-384 for key exchange. Mozilla recommends
      enabling P-384 for key exchange where `X25519MLKEM768` can't be deployed, TLS 1.2 included, and Firefox will put

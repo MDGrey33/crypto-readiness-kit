@@ -1,6 +1,6 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 12 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 29 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
 ## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December; points 5 and 6 updated 12 December)
@@ -111,6 +111,18 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   (ML-DSA-44 combined with Ed25519). It no longer uses the `@openssh.com` suffix of the earlier experimental
   version: "Keys generated with the previous experimental support must be regenerated and/or removed." Source
   (primary, read 5 Dec 2026): https://www.openssh.org/releasenotes.html
+- **28 Dec 2026: OpenSSH 10.7, "the OpenSSH project's initial response to the growing uncertainty about classical
+  cryptography"**, "especially Finite Field cryptography and Elliptic Curve cryptography in 256-bit prime fields".
+  OpenSSH says it will "prefer interim classical algorithms with increased security margin" where moving to
+  post-quantum "is not immediately practical". `ssh-keygen` now makes ECDSA NIST P-384 keys by default (Ed25519
+  before). The release adds the composite post-quantum signature `ssh-mldsa87-p384` (ML-DSA-87 with ECDSA P-384, per
+  draft-ietf-sshm-composite-sigs-01), and the default signature preference now puts the post-quantum hybrids
+  `ssh-mldsa44-ed25519` and `ssh-mldsa87-p384` first. Among classical (not post-quantum) key exchanges, the defaults
+  now prefer P-384 and P-521 ahead of curve25519 and P-256. ES384 (P-384) FIDO security keys are "a short-term
+  migration option away from ECDSA NIST P-256 and Ed25519 FIDO credentials". Announced, not yet released: the next
+  release is to disable by default finite-field Diffie-Hellman in the client and elliptic-curve Diffie-Hellman for
+  prime fields under 384 bits in the server. The release notes don't ask users to replace existing keys. Source
+  (primary, read 29 Dec 2026): https://www.openssh.org/releasenotes.html
 - **2 Dec 2026: joint statement by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle.** "We
   strongly support the guidance issued by the U.S. government" urging organisations to move to post-quantum
   cryptography. Source (primary, read 5 Dec 2026): https://openai.com/index/joint-statement-post-quantum-cryptography
