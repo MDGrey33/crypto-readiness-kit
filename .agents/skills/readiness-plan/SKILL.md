@@ -45,8 +45,10 @@ support". Prefer hybrids (classical plus post-quantum) during the transition.
 - **Now (this month):** inventory gaps to close, provider contacts set, the news watch set up and scheduled, playbooks reviewed, quick
   wins (enable hybrid key exchange where it is a configuration change, turn on automated certificate renewal).
 - **Next (this quarter):** the high-priority migrations above with owners and dates.
-- **Later (by 2030):** everything else. NIST deprecates RSA and elliptic curves after 2030 and disallows them after
-  2035. UK NCSC: discovery and plan by 2028, priority migrations 2028–2031, complete by 2035.
+- **Later (by the end of 2028):** everything else. NIST's dates (30 Dec 2026): curves under 384 bits, P-256 and
+  Ed25519 included, are deprecated now and disallowed after 31 December 2027, so they belong in "Next"; RSA and P-384
+  are deprecated after 2028; a general disallow is planned after 2032 (`reference/current-facts.md`). UK NCSC:
+  discovery and plan by 2028, priority migrations 2028–2031, complete by 2035.
 - **Can't fix yet:** systems that can't be upgraded. Isolate them, monitor them, and set a replacement date.
 - **Questions for vendors**, one list per provider.
 - **Readiness for a sudden advisory:** for each playbook, who would run it and whether the steps have been rehearsed

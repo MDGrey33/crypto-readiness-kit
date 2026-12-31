@@ -1,9 +1,9 @@
 # Where things stand (dated facts)
 
-Checked 4 December 2026; updated 29 December 2026. This page ages fast: each fact carries its date and source. The
+Checked 4 December 2026; updated 31 December 2026. This page ages fast: each fact carries its date and source. The
 news check (the `news-watch` skill) proposes updates; update the page whenever a source changes the picture.
 
-## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December; points 5 and 6 updated 12 December)
+## The short version (4 December 2026, point 5 added 5 December, point 6 added 7 December; points 5 and 6 updated 12 December; points 5 and 6 updated and point 7 added 31 December)
 
 1. **Two separate things happened in one week.** On 30 November Anthropic published a *theoretical* quantum attack on
    the structured lattices behind the new post-quantum standards (ML-KEM, ML-DSA). Experts say it is nowhere near
@@ -25,17 +25,24 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
    its Root Store, not locally trusted private PKIs; Apple's block covers CA certificates currently in its Root Program
    for every trust purpose. Check affected chains with your CA and replace them before the applicable deadline.
    Mozilla wrote that it understands there has been "a substantial advance in classical cryptanalysis" of
-   at least one widely deployed public-key system. Certificate authorities are moving to larger keys, and NIST will
-   bring its deprecation dates forward. If you run websites, check your certificate chains now (playbook 05).
+   at least one widely deployed public-key system. Certificate authorities are moving to larger keys, and on 30
+   December NIST brought its deprecation dates forward (point 6). If you run websites, check your certificate chains
+   now (playbook 05).
 6. **What to use until post-quantum is available (7 December 2026).** For server certificates, P-384 or RSA-3072, with
    no P-256 key anywhere in the chain: for the CA certificates above yours (intermediates, cross-signs, root), the
    announced restrictions differ by trust program and start with Windows on 23 February 2027 (point 5); for your own
    certificate's key it is Chrome's strong advice, not yet a rule. For key
    exchange, hybrid post-quantum first (`X25519MLKEM768`, or `SecP384r1MLKEM1024` where both ends support it), and P-384
-   where hybrid isn't available. These are interim steps, not destinations: NIST deprecates RSA and elliptic curves at
-   every size after 2030, and the goal stays post-quantum (point 2). No public break of P-256 has been shown, and the
-   agencies have not said which algorithms the 2 December disclosures affect (see "What is not known"). Facts behind
-   each step: "What to use in the meantime" below.
+   where hybrid isn't available. These are interim steps, not destinations: under NIST's dates of 30 December 2026,
+   elliptic curves under 384 bits (P-256 and Ed25519 among them) are deprecated now and disallowed after 31 December
+   2027, RSA and P-384 are deprecated after 2028, and a general disallow is planned after 2032. The goal stays
+   post-quantum (point 2). No public break of P-256 has been shown. Facts behind each step: "What to use in the
+   meantime" below.
+7. **Which algorithms to move first (30 December 2026).** The US agencies named them: DSA, deprecated Diffie-Hellman
+   groups and pairing-based cryptography "should be mitigated immediately"; prime-field elliptic curves other than
+   P-384 and P-521, such as P-256 and Ed25519, should be "quickly transitioned". RSA is not on the list. Their
+   assessment "has not changed", and the discoveries themselves are still not public (see "What is not known"). Facts:
+   "The 2 December guidance" and "Standards and deadlines" below.
 
 ## Facts
 
@@ -91,6 +98,26 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   advances do not present an immediate and widespread threat to that cryptography", and industry and government must
   "expeditiously upgrade our digital infrastructure". Source (primary, read 4 Dec 2026):
   https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
+- **30 Dec 2026: US follow-up joint statement by ODNI, ONCD, NSA, CISA and NIST, "USG Follow-Up Joint Statement on
+  Post Quantum Cryptography".** "Our assessment has not changed." It gives the private sector "additional detailed
+  guidance on the specific cryptographic algorithms used for securing sensitive information that should be prioritized
+  for PQC migration in light of recent advancements by frontier SI labs": "DSA (Digital Signature Algorithm)";
+  "Deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24)"; "Elliptic Curve Pairing-based cryptography";
+  and "Cryptography based on Prime Field Elliptic Curves other than P-384 or P-521 (such as EC DH P-256, EC DSA P-256,
+  or Ed25519)". "Of the above, DSA, the deprecated Diffie-Hellman groups, and pairing-based cryptography are the most
+  vulnerable and should be mitigated immediately"; "Elliptic curve cryptography should be quickly transitioned". RSA is
+  not on the list. "Where needed as an interim step, industry should migrate to algorithms that remain approved in
+  NIST’s revised cryptographic algorithm guidelines" (NIST's new dates, under "Standards and deadlines"). "High-value
+  assets and related systems should be prioritized over other assets, assuming algorithms and exposure are the same",
+  and prioritisation should also account for "confidentiality risks to long-term sensitive data, keys underpinning
+  trust infrastructure and authentication, exposure to adversarial attack (e.g., internet-facing versus internal
+  system), and time to transition". It sets no date for the private sector. Source (primary, read 31 Dec 2026):
+  https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography (the same text on NIST's
+  site: https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography)
+- **30 Dec 2026: UK NCSC on the US follow-up.** Its CEO said: "This update does not change the calculus on PQC
+  migration", and organisations with high-value data, critical systems or complex technical dependencies should keep
+  "a particular focus on completing the highest priority actions by 1st January 2031". Source (primary, read 31 Dec
+  2026): https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration
 - **2–3 Dec 2026: Cloudflare CEO Matthew Prince on X** (@eastdakota): "Yes, we were briefed on something. Yes, it's a
   big deal." Asked which systems are affected: "Assume anything that uses RSA or Elliptic Curve cryptography." Asked
   whether this was the lattice papers: "Two completely separate things." Later: "We're not doomed, the researchers
@@ -168,6 +195,21 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
 
 ### Standards and deadlines
 
+- **30 Dec 2026: NIST's new transition dates, "Cryptographic Algorithm Transitions"** (page created 23 Dec, updated
+  30 Dec 2026). "The statuses and dates on this page supersede the transition guidelines in SP 800-131A and NIST IR
+  8547." "Now: elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated.
+  NIST recommends migrating off these curves now." "After December 31, 2027: those elliptic curves are disallowed. The
+  only exception is legacy use: verifying signatures and recomputing keys for information that is already protected."
+  "After December 31, 2028: other quantum-vulnerable public-key algorithms, such as RSA and elliptic-curve cryptography
+  on P-384 and larger curves, are deprecated." "After December 31, 2032: quantum-vulnerable public-key algorithms are
+  planned to be generally disallowed." Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are
+  disallowed now. Deprecated means an algorithm "may still be used ... but may present some level of security risk";
+  disallowed means "no longer allowed for the stated purpose". Hybrid key exchange stays possible: after a classical
+  key-establishment scheme is disallowed, it "can still be one input to an approved composite (hybrid)
+  key-establishment technique, such as one that combines it with ML-KEM, as long as another input comes from an
+  approved key-establishment scheme". Replacements: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).
+  Sources (primary, read 31 Dec 2026): https://csrc.nist.gov/projects/crypto-transitions and
+  https://csrc.nist.gov/projects/crypto-transitions/timelines
 - **3 Dec 2026: Chrome plans to stop trusting ECDSA P-256 CA keys in chains to its Root Store from 15 Mar 2027.** "Websites whose
   certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome. The new
   certificate must be issued by a CA that does not use an ECDSA P-256 key, ideally one that is CNSA 1.0 compliant."
@@ -178,8 +220,9 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
   https://blog.google/security/keeping-https-connections-safe-in-chrome/
 - **3 Dec 2026: NIST statement.** NIST "remains confident in the security of our post-quantum cryptography
   standards", says organisations "should aggressively accelerate their planned transition to post quantum
-  cryptography", and "will soon release a revised and more aggressive deprecation timeline". Source (primary, read
-  5 Dec 2026): https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+  cryptography", and "will soon release a revised and more aggressive deprecation timeline" (it published its new
+  dates on 30 Dec 2026, above). Source (primary, read 5 Dec 2026):
+  https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
 - **3 Dec 2026: Let's Encrypt.** It aims to make post-quantum Merkle Tree Certificates generally available in early
   February 2027. Its ECDSA roots and intermediates use 384-bit keys. It recommends that ACME clients requesting ECDSA
   certificates default to 384-bit keys, and those requesting RSA certificates default to 3072-bit keys. Source
@@ -209,7 +252,8 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
 
 - **27 Oct 2026: NIST IR 8547 (final), "Transition to Post-Quantum Cryptography Standards".** RSA, ECDSA, EdDSA,
   finite-field and elliptic-curve Diffie-Hellman and RSA key establishment, at every approved strength (so P-256,
-  RSA-3072 and Ed25519 too), are "Deprecated after 2030" and "Disallowed after 2035" (Tables 2 and 4). Key
+  RSA-3072 and Ed25519 too), are "Deprecated after 2030" and "Disallowed after 2035" (Tables 2 and 4). Superseded on 30
+  Dec 2026: NIST's transitions page (above) replaces these transition dates with earlier ones. Key
   establishment comes first because of "harvest now, decrypt later". US federal high-value systems need quantum-resistant
   key establishment by 31 Dec 2030 and signatures by 31 Dec 2031 (EO 14412, OMB M-26-15). Replacements: ML-KEM
   (FIPS 203) for key establishment; ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures. Source (primary, PDF
@@ -233,9 +277,10 @@ news check (the `news-watch` skill) proposes updates; update the page whenever a
 
 ### What to use in the meantime: certificates and key exchange (7 December 2026)
 
-These are interim choices while post-quantum certificates and key exchange arrive everywhere. NIST IR 8547 (above)
-deprecates the classical ones (P-384, RSA-3072, X25519 and P-256 alike) after 2030; a hybrid keeps its post-quantum
-half.
+These are interim choices while post-quantum certificates and key exchange arrive everywhere. NIST's dates of 30
+December 2026 (above) deprecate the classical ones too: curves under 384 bits such as P-256 now (disallowed after 31
+December 2027), RSA and P-384 after 2028. A hybrid keeps its post-quantum half, and NIST still allows a disallowed
+classical key exchange as one input to a hybrid with ML-KEM.
 
 - **4 Dec 2026: Chrome Root Program, "Chrome will soon block certificate chains that include P-256 CA keys"** (its
   notice on the CCADB public list, after Chrome's 3 Dec post). From 00:00 UTC on 15 Mar 2027, Chrome plans to block
@@ -300,8 +345,11 @@ mode with a classical method, as BSI recommends for all quantum-safe methods.
 
 ## What is not known (8 December 2026)
 
-- What the 2 December disclosures are, which algorithms or key sizes they affect, and when (if ever) details will be
-  published. The NSA texts do not name RSA or elliptic curves; Cloudflare's CEO did. Mozilla says only "at least one
+- What the 2 December disclosures are, and when (if ever) details will be published (updated 31 Dec 2026). On 30 Dec
+  2026 the US agencies named the algorithms to prioritise "in light of recent advancements by frontier SI labs" (DSA,
+  deprecated Diffie-Hellman groups, pairing-based cryptography, and prime-field elliptic curves other than P-384 and
+  P-521; not RSA), but not the discoveries themselves ("Facts", above). Until then the NSA texts had named neither RSA
+  nor elliptic curves; Cloudflare's CEO had named both. Mozilla says only "at least one
   widely deployed public-key cryptosystem". OpenAI and Anthropic confirmed on 5 Dec 2026 that the discoveries are
   theirs and do not affect NIST's post-quantum standards, but did not name the algorithms either. The cryptographer
   Filippo Valsorda reads the NSA advisory as saying that

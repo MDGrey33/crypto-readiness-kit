@@ -1,8 +1,20 @@
 # 01 Move RSA and elliptic-curve uses to post-quantum
 
 The proactive migration. As of 4 December 2026 this is the main recommendation: NSA (2 Dec 2026) advises an
-immediate push to post-quantum cryptography, NIST deprecates RSA and elliptic curves after 2030, and Cloudflare's CEO
-said to "assume anything that uses RSA or Elliptic Curve cryptography".
+immediate push to post-quantum cryptography, and Cloudflare's CEO said to "assume anything that uses RSA or Elliptic
+Curve cryptography". NIST's dates (30 Dec 2026): elliptic curves under 384 bits, P-256 and Ed25519 included, are
+deprecated now and disallowed after 31 December 2027, except for verifying signatures and recomputing keys for data
+already protected; RSA and P-384 are deprecated after 2028; a general disallow is planned after 2032
+(`reference/current-facts.md`).
+
+**Which algorithms first** (US agencies' joint statement, 30 Dec 2026): DSA, deprecated Diffie-Hellman groups (such
+as IKE groups 22, 23 and 24) and pairing-based cryptography "should be mitigated immediately": by configuring or
+updating to approved cryptography, by compensating controls that remove the exposure, or by added layers of protection
+until the update is in place. Elliptic curves other than P-384 and P-521, such as P-256 and Ed25519, "should be
+quickly transitioned". RSA is not on its list. Mitigate the first group wherever it is, whatever step below it falls
+under; then follow the steps, with P-256 and Ed25519 ahead of RSA and P-384 within each. The statement also puts
+high-value systems first and weighs long-term sensitive data, keys underpinning trust and authentication,
+internet-facing exposure and time to transition.
 
 ## Triggers
 
@@ -32,6 +44,11 @@ said to "assume anything that uses RSA or Elliptic Curve cryptography".
      types for them: `ssh-mldsa44-ed25519` (OpenSSH 10.6+) and `ssh-mldsa87-p384` (10.7+). OpenSSH 10.7 puts both
      first in its default signature preference, and makes ECDSA P-384 the default type for new keys, in line with its
      stated preference for interim classical algorithms with more security margin (`reference/current-facts.md`).
+   - Ed25519 SSH keys, `ssh-keygen`'s default before OpenSSH 10.7, are now named: the 30 Dec 2026 US statement lists
+     Ed25519, and NIST deprecates it now and disallows it after 31 December 2027 except for verifying old signatures.
+     Find yours with `for f in ~/.ssh/*.pub; do ssh-keygen -lf "$f"; done` and the host keys in your inventory, and
+     replace user and host keys as playbook 07 does: with `ssh-mldsa44-ed25519` (`ssh-keygen -t ssh-mldsa44-ed25519`,
+     OpenSSH 10.6+) where the other end accepts it, otherwise ECDSA P-384 (`ssh-keygen -t ecdsa -b 384`).
    - **Where hybrid isn't available, prefer P-384** (`secp384r1`) over X25519 and P-256 for the classical exchange.
      That is this kit's interim choice, in line with CNSA 1.0, which uses P-384 for key exchange. Mozilla recommends
      enabling P-384 for key exchange where `X25519MLKEM768` can't be deployed, TLS 1.2 included, and Firefox will put

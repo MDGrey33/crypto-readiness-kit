@@ -60,9 +60,11 @@ the address with a link to the commit you reviewed.
   upgraded "expeditiously".
 - **2–3 Dec 2026:** Cloudflare's CEO: "Assume anything that uses RSA or Elliptic Curve cryptography". He said this is
   separate from the lattice papers. Cloudflare moved its own full post-quantum deadline from 2029 to 2027.
-- **Deadlines already set:** NIST deprecates RSA and elliptic-curve algorithms after 2030 and disallows them after 2035
-  (NIST IR 8547, final, Oct 2026). Public TLS certificates are capped at 200 days now, 100 days from March 2027 and 47
-  days from March 2029.
+- **Deadlines already set:** NIST's dates of 30 Dec 2026, which supersede NIST IR 8547: elliptic curves under 384
+  bits, P-256 and Ed25519 included, are deprecated now and disallowed for new protection after 31 December 2027
+  (legacy use stays allowed: verifying signatures and recomputing keys for information already protected); RSA and
+  P-384 are deprecated after 2028; a general disallow is planned after 2032. Public TLS certificates are capped at 200
+  days now, 100 days from March 2027 and 47 days from March 2029.
 
 Nothing is known to be broken in practice as of 4 December 2026. The details behind the US guidance aren't public.
 The sensible response is to know what you have, plan the move off RSA and elliptic curves, and be reachable when a

@@ -25,8 +25,8 @@ Could you also:
    can recognise them;
 2. tell us where you publish security advisories (page, mailing list or feed) so we can subscribe;
 3. share your plan and dates for post-quantum cryptography in the products we use (key exchange, certificates and
-   signatures), given NIST's deprecation of RSA and elliptic-curve algorithms after 2030 and the US government's
-   2 December 2026 guidance.
+   signatures), given NIST's dates of 30 December 2026 (elliptic curves under 384 bits disallowed after 2027; RSA and
+   P-384 deprecated after 2028) and the US government's guidance of 2 and 30 December 2026.
 
 Thank you,
 <name>, <role>, <organisation>, <phone for urgent notices>
